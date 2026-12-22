@@ -1,0 +1,309 @@
+/**
+ * iOS Liquid Glass Droplet Navbar Tracking
+ * Appears smoothly whenever the pointer hovers over the top navigation bar
+ * and glides across About, Skills, Projects, Education, Contact with spring physics,
+ * velocity-based liquid stretch/squish, and optical glass meniscus refraction.
+ */
+export default function initLiquidNav() {
+  const nav = document.querySelector("[data-liquid-nav]");
+  const track = document.querySelector("[data-nav-track]");
+  const droplet = document.querySelector("[data-nav-droplet]");
+  const activePill = document.querySelector("[data-nav-active-pill]");
+  const links = Array.from(document.querySelectorAll("a[data-nav-link]"));
+
+  if (!nav || !track || !droplet || links.length === 0) return;
+
+  const allowMotion = window.matchMedia(
+    "(prefers-reduced-motion: no-preference)"
+  ).matches;
+
+  let itemMetrics = [];
+  let trackRect = track.getBoundingClientRect();
+
+  const measure = () => {
+    trackRect = track.getBoundingClientRect();
+    itemMetrics = links.map((link) => {
+      const r = link.getBoundingClientRect();
+      return {
+        el: link,
+        left: r.left - trackRect.left,
+        width: r.width,
+        center: r.left - trackRect.left + r.width * 0.5,
+      };
+    });
+    positionActivePill(false);
+  };
+
+  // Spring physics state for the liquid glass droplet
+  const spring = {
+    x: 0,
+    w: 72,
+    vx: 0,
+    vw: 0,
+    targetX: 0,
+    targetW: 72,
+    glossPct: 50,
+    targetGlossPct: 50,
+    visible: false,
+    pressed: false,
+    initialized: false,
+  };
+
+  let rafId = null;
+  let lastTime = performance.now();
+  let hoveredIndex = -1;
+
+  const findNearestIndex = (localX) => {
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < itemMetrics.length; i += 1) {
+      const d = Math.abs(localX - itemMetrics[i].center);
+      if (d < bestDist) {
+        bestDist = d;
+        bestIdx = i;
+      }
+    }
+    return bestIdx;
+  };
+
+  const setHoveredLinkClass = (idx) => {
+    if (hoveredIndex === idx) return;
+    hoveredIndex = idx;
+    links.forEach((link, i) => {
+      link.classList.toggle("is-droplet-target", i === idx && spring.visible);
+    });
+  };
+
+  const positionActivePill = (animate = true) => {
+    if (!activePill || itemMetrics.length === 0) return;
+    const activeIdx = links.findIndex(
+      (link) => link.getAttribute("aria-current") === "location"
+    );
+    if (activeIdx === -1) {
+      activePill.style.opacity = "0";
+      return;
+    }
+    const metric = itemMetrics[activeIdx];
+    if (!animate) {
+      activePill.style.transition = "none";
+    }
+    activePill.style.opacity = "1";
+    activePill.style.width = `${metric.width}px`;
+    activePill.style.transform = `translate3d(${metric.left}px, 0, 0)`;
+    if (!animate) {
+      // Force layout commit before re-enabling smooth CSS transitions
+      void activePill.offsetWidth;
+      activePill.style.transition = "";
+    }
+  };
+
+  const stepSpring = (now) => {
+    const dt = Math.min(0.032, Math.max(0.008, (now - lastTime) / 1000));
+    lastTime = now;
+
+    if (!allowMotion) {
+      spring.x = spring.targetX;
+      spring.w = spring.targetW;
+      spring.vx = 0;
+      spring.vw = 0;
+      droplet.style.width = `${spring.w}px`;
+      droplet.style.transform = `translate3d(${spring.x}px, 0, 0)`;
+      rafId = null;
+      return;
+    }
+
+    // Tuned iOS Liquid Glass spring (snappy yet organically viscous)
+    const stiffness = 310;
+    const damping = 26;
+
+    const ax = (spring.targetX - spring.x) * stiffness - spring.vx * damping;
+    const aw = (spring.targetW - spring.w) * stiffness - spring.vw * damping;
+
+    spring.vx += ax * dt;
+    spring.vw += aw * dt;
+    spring.x += spring.vx * dt;
+    spring.w = Math.max(44, spring.w + spring.vw * dt);
+
+    spring.glossPct += (spring.targetGlossPct - spring.glossPct) * Math.min(1, dt * 16);
+
+    // Liquid surface tension: stretch horizontally & compress vertically with glide speed
+    const speed = Math.abs(spring.vx);
+    const stretchX = 1 + Math.min(0.18, speed * 0.00028);
+    const squishY = 1 - Math.min(0.11, speed * 0.00017);
+    const pressX = spring.pressed ? 1.07 : 1.0;
+    const pressY = spring.pressed ? 1.1 : 1.0;
+    const tiltDeg = Math.max(-2.6, Math.min(2.6, spring.vx * 0.0032));
+
+    droplet.style.width = `${spring.w.toFixed(2)}px`;
+    droplet.style.setProperty("--gloss-x", `${spring.glossPct.toFixed(1)}%`);
+    droplet.style.transform = `translate3d(${spring.x.toFixed(2)}px, 0, 0) scale(${(
+      stretchX * pressX
+    ).toFixed(4)}, ${(squishY * pressY).toFixed(4)}) skewX(${tiltDeg.toFixed(2)}deg)`;
+
+    const settled =
+      Math.abs(spring.targetX - spring.x) < 0.2 &&
+      Math.abs(spring.targetW - spring.w) < 0.2 &&
+      Math.abs(spring.vx) < 0.6 &&
+      Math.abs(spring.vw) < 0.6;
+
+    if (!settled) {
+      rafId = window.requestAnimationFrame(stepSpring);
+    } else {
+      spring.x = spring.targetX;
+      spring.w = spring.targetW;
+      spring.vx = 0;
+      spring.vw = 0;
+      droplet.style.width = `${spring.w.toFixed(2)}px`;
+      droplet.style.transform = `translate3d(${spring.x.toFixed(2)}px, 0, 0) scale(${
+        spring.pressed ? "1.07, 1.1" : "1, 1"
+      })`;
+      rafId = null;
+    }
+  };
+
+  const kickSpring = () => {
+    if (rafId === null) {
+      lastTime = performance.now();
+      rafId = window.requestAnimationFrame(stepSpring);
+    }
+  };
+
+  const trackPointerAt = (clientX, immediate = false) => {
+    if (itemMetrics.length === 0) measure();
+    const first = itemMetrics[0];
+    const last = itemMetrics[itemMetrics.length - 1];
+    if (!first || !last) return;
+
+    const rawLocalX = clientX - trackRect.left;
+    const clampedX = Math.max(first.left, Math.min(last.left + last.width, rawLocalX));
+    const idx = findNearestIndex(clampedX);
+    const metric = itemMetrics[idx];
+
+    // Blend magnetic snap to hovered nav item with fluid finger/cursor pull (iPhone hold-and-drag feel)
+    const offsetFromCenter = clampedX - metric.center;
+    const fluidPull = Math.max(-12, Math.min(12, offsetFromCenter * 0.26));
+    const desiredW = metric.width + 6;
+    const desiredX = metric.left - 3 + fluidPull;
+
+    spring.targetX = desiredX;
+    spring.targetW = desiredW;
+    spring.targetGlossPct = Math.max(
+      14,
+      Math.min(86, ((clampedX - metric.left) / Math.max(1, metric.width)) * 100)
+    );
+
+    if (!spring.initialized || immediate) {
+      spring.x = desiredX;
+      spring.w = desiredW;
+      spring.vx = 0;
+      spring.vw = 0;
+      spring.initialized = true;
+    }
+
+    if (!spring.visible) {
+      spring.visible = true;
+      droplet.classList.add("is-active");
+      nav.classList.add("has-droplet");
+    }
+
+    setHoveredLinkClass(idx);
+    kickSpring();
+  };
+
+  const hideDroplet = () => {
+    spring.visible = false;
+    spring.pressed = false;
+    droplet.classList.remove("is-active", "is-pressed");
+    nav.classList.remove("has-droplet");
+    setHoveredLinkClass(-1);
+  };
+
+  // Trigger whenever cursor enters anywhere on the top navigation bar
+  nav.addEventListener(
+    "pointerenter",
+    (event) => {
+      if (event.pointerType === "touch") return;
+      measure();
+      trackPointerAt(event.clientX, true);
+    },
+    { passive: true }
+  );
+
+  nav.addEventListener(
+    "pointermove",
+    (event) => {
+      if (event.pointerType === "touch") return;
+      trackPointerAt(event.clientX, false);
+    },
+    { passive: true }
+  );
+
+  nav.addEventListener("pointerleave", hideDroplet);
+
+  nav.addEventListener(
+    "pointerdown",
+    (event) => {
+      if (event.pointerType === "touch") return;
+      spring.pressed = true;
+      droplet.classList.add("is-pressed");
+      trackPointerAt(event.clientX, false);
+    },
+    { passive: true }
+  );
+
+  window.addEventListener(
+    "pointerup",
+    () => {
+      if (!spring.pressed) return;
+      spring.pressed = false;
+      droplet.classList.remove("is-pressed");
+      kickSpring();
+    },
+    { passive: true }
+  );
+
+  // Keyboard accessibility: glide the droplet smoothly on focus
+  links.forEach((link, idx) => {
+    link.addEventListener("focus", () => {
+      measure();
+      const metric = itemMetrics[idx];
+      if (!metric) return;
+      spring.targetX = metric.left - 3;
+      spring.targetW = metric.width + 6;
+      spring.targetGlossPct = 50;
+      if (!spring.visible) {
+        spring.x = spring.targetX;
+        spring.w = spring.targetW;
+        spring.visible = true;
+        spring.initialized = true;
+        droplet.classList.add("is-active");
+        nav.classList.add("has-droplet");
+      }
+      setHoveredLinkClass(idx);
+      kickSpring();
+    });
+  });
+
+  nav.addEventListener("focusout", (event) => {
+    if (!nav.contains(event.relatedTarget)) {
+      hideDroplet();
+    }
+  });
+
+  // Sync active indicator when scroll-spy updates aria-current
+  const observer = new MutationObserver(() => {
+    positionActivePill(true);
+  });
+  links.forEach((link) => {
+    observer.observe(link, {
+      attributes: true,
+      attributeFilter: ["aria-current"],
+    });
+  });
+
+  const resizeObserver = new ResizeObserver(measure);
+  resizeObserver.observe(track);
+  window.addEventListener("resize", measure, { passive: true });
+  document.fonts?.ready?.then(measure);
+  measure();
+}

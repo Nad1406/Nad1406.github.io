@@ -1,33 +1,50 @@
 import "../css/style.css";
-import initScrollReveal from "./scroll-reveal";
-import initCursorTrail from "./cursor-trail";
+import initWaterFluid from "./water-fluid";
+import initLiquidNav from "./liquid-nav";
+import initAppleScroll from "./apple-scroll";
 
-initScrollReveal();
-initCursorTrail();
+initWaterFluid();
+initLiquidNav();
+initAppleScroll();
 
-// Fallback for Scroll-Driven Progress Bar when CSS animation-timeline is unsupported
-const progressBar = document.querySelector("#scroll-progress");
+// Interactive soft water-glass sheen tracking on crystal surfaces
 if (
-  progressBar &&
-  !CSS.supports("animation-timeline", "scroll()") &&
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
   window.matchMedia("(prefers-reduced-motion: no-preference)").matches
 ) {
-  const updateScrollProgress = () => {
-    const scrollable =
-      document.documentElement.scrollHeight - window.innerHeight;
-    const ratio =
-      scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
-    progressBar.style.transform = `scaleX(${ratio})`;
-  };
+  const surfaces = document.querySelectorAll(".crystal-surface");
+  surfaces.forEach((surface) => {
+    let rect = surface.getBoundingClientRect();
+    const ro = new ResizeObserver(() => {
+      rect = surface.getBoundingClientRect();
+    });
+    ro.observe(surface);
 
-  window.addEventListener("scroll", updateScrollProgress, { passive: true });
-  window.addEventListener("resize", updateScrollProgress, { passive: true });
-  updateScrollProgress();
+    surface.addEventListener(
+      "pointerenter",
+      () => {
+        rect = surface.getBoundingClientRect();
+      },
+      { passive: true }
+    );
+
+    surface.addEventListener(
+      "pointermove",
+      (event) => {
+        if (event.pointerType === "touch") return;
+        surface.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
+        surface.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
+      },
+      { passive: true }
+    );
+  });
 }
 
-// Scroll-spy for floating glass navbar links
+// Scroll-spy for floating Liquid Glass navbar links
 const navLinks = Array.from(document.querySelectorAll("a[data-nav-link]"));
-const trackedSections = Array.from(document.querySelectorAll("main section[id]"));
+const trackedSections = Array.from(
+  document.querySelectorAll("main section[id]")
+);
 
 if (navLinks.length > 0 && trackedSections.length > 0) {
   const setActiveNav = (activeId) => {
@@ -52,7 +69,7 @@ if (navLinks.length > 0 && trackedSections.length > 0) {
       }
     },
     {
-      rootMargin: "-30% 0px -55% 0px",
+      rootMargin: "-28% 0px -56% 0px",
       threshold: [0.1, 0.35, 0.6],
     }
   );

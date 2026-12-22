@@ -3,41 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nguyễn Anh Dũng (Nad1406) | Web &amp; App Developer Portfolio</title>
+    <title>nad. — Nguyễn Anh Dũng | Software Engineering &amp; CS</title>
 
     <!-- Primary Meta Tags -->
-    <meta name="title" content="Nguyễn Anh Dũng (Nad1406) | Portfolio" />
+    <meta name="title" content="nad. — Nguyễn Anh Dũng | Software Engineering & CS" />
     <meta
       name="description"
-      content="Portfolio of Nguyễn Anh Dũng (Nad1406) — aspiring Web & App Developer born and based in Da Nang, Vietnam, studying at VN-UK."
+      content="Portfolio of Nguyễn Anh Dũng (nad / Nad1406) — Software Engineering & Computer Science student at VN-UK, Da Nang focusing on AI Engineering, Web/App Development, Systems, and Databases."
     />
     <meta
       name="keywords"
-      content="Nguyễn Anh Dũng, Nguyen Anh Dung, Nad1406, portfolio, web developer, app developer, vibe coding, VN-UK, Da Nang"
+      content="Nguyễn Anh Dũng, nad, Nad1406, Software Engineering, Computer Science, AI Engineer, Web Development, System Engineering, VN-UK, Da Nang"
     />
     <meta name="robots" content="index, follow" />
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <meta name="language" content="English" />
     <meta name="author" content="Nguyễn Anh Dũng" />
 
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Nguyễn Anh Dũng (Nad1406) | Portfolio" />
+    <meta property="og:title" content="nad. — Nguyễn Anh Dũng | Software Engineering & CS" />
     <meta
       property="og:description"
-      content="Portfolio of Nguyễn Anh Dũng (Nad1406) — aspiring Web & App Developer born and based in Da Nang, Vietnam, studying at VN-UK."
+      content="Software Engineering & Computer Science student at VN-UK, Da Nang — AI Engineering, Web & App Development, System Engineering, and Databases."
     />
     <meta property="og:url" content="https://nad1406.github.io/" />
     <meta property="og:image" content="/banner.avif" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Nguyễn Anh Dũng (Nad1406) | Portfolio" />
-    <meta
-      name="twitter:description"
-      content="Portfolio of Nguyễn Anh Dũng (Nad1406) — aspiring Web & App Developer born and based in Da Nang, Vietnam, studying at VN-UK."
-    />
-    <meta name="twitter:image" content="/banner.avif" />
 
     <!-- Favicon & Manifest -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -46,788 +35,424 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <link rel="preload" as="image" href="/banner.avif" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
   </head>
   <body
-    class="font-sans antialiased bg-[#0B0B0F] text-zinc-100 selection:bg-[#FF6B9D]/30 selection:text-white"
+    class="font-sans antialiased bg-[#08090D] text-zinc-100 selection:bg-[#FF6B9D]/30 selection:text-white"
   >
+    <!-- Crystal pool-water depth backdrop + live WebGL2 rose-pink ink diffusion canvas -->
     <div id="site-backdrop" aria-hidden="true"></div>
-    <canvas id="bg-smoke-canvas" aria-hidden="true"></canvas>
+    <canvas id="water-fluid-canvas" aria-hidden="true"></canvas>
     <div id="scroll-progress" aria-hidden="true"></div>
-    <canvas id="cursor-trail-canvas" aria-hidden="true"></canvas>
-    <div id="cursor-glass-orb" aria-hidden="true"></div>
 
-    <!-- Floating Glass Pill Navigation -->
+    <!-- Floating Liquid Glass Pill Navigation -->
     <header
-      class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[min(95vw,40rem)]"
+      class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[min(96vw,38rem)]"
     >
       <nav
         aria-label="Primary"
-        class="glass-nav rounded-full px-2 sm:px-3.5 py-1.5 flex items-center justify-between gap-0.5 sm:gap-1"
+        data-liquid-nav
+        class="glass-nav rounded-full px-1.5 sm:px-3 py-1.5 flex items-center justify-between gap-1"
       >
         <a
           href="#home"
-          aria-label="Nguyễn Anh Dũng — Home"
-          class="inline-flex items-center justify-center min-h-10 min-w-10 px-2.5 sm:px-3 rounded-full font-display font-bold text-sm sm:text-base tracking-tight text-white bg-white/[0.06] border border-white/15 hover:border-[#FF6B9D]/50 hover:bg-[#FF6B9D]/15 transition-colors shrink-0"
+          aria-label="nad. — Home"
+          class="inline-flex items-center justify-center min-h-9 sm:min-h-10 px-2.5 sm:px-3 rounded-full font-display font-bold text-sm sm:text-[15px] tracking-[-0.03em] text-white hover:text-zinc-200 transition-colors shrink-0"
         >
-          D<span class="text-[#FF6B9D]">.</span>
+          nad<span class="text-[#FF6B9D]">.</span>
         </a>
 
-        <ul
-          role="list"
-          class="flex items-center justify-end gap-0.5 sm:gap-1"
+        <div
+          data-nav-track
+          class="relative flex items-center justify-end"
         >
-          <li>
-            <a
-              href="#about-me"
-              data-nav-link
-              class="inline-flex items-center justify-center min-h-10 px-2 sm:px-3.5 rounded-full text-[11px] sm:text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/10 whitespace-nowrap"
-            >
-              About
-            </a>
-          </li>
-          <li>
-            <a
-              href="#skills"
-              data-nav-link
-              class="inline-flex items-center justify-center min-h-10 px-2 sm:px-3.5 rounded-full text-[11px] sm:text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/10 whitespace-nowrap"
-            >
-              Skills
-            </a>
-          </li>
-          <li>
-            <a
-              href="#projects"
-              data-nav-link
-              class="inline-flex items-center justify-center min-h-10 px-2 sm:px-3.5 rounded-full text-[11px] sm:text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/10 whitespace-nowrap"
-            >
-              Projects
-            </a>
-          </li>
-          <li>
-            <a
-              href="#education"
-              data-nav-link
-              class="inline-flex items-center justify-center min-h-10 px-2 sm:px-3.5 rounded-full text-[11px] sm:text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/10 whitespace-nowrap"
-            >
-              Education
-            </a>
-          </li>
-          <li>
-            <a
-              href="#contact"
-              data-nav-link
-              class="inline-flex items-center justify-center min-h-10 px-2 sm:px-3.5 rounded-full text-[11px] sm:text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/10 whitespace-nowrap"
-            >
-              Contact
-            </a>
-          </li>
-        </ul>
+          <!-- Quiet active section indicator -->
+          <span
+            data-nav-active-pill
+            aria-hidden="true"
+            class="nav-active-pill"
+          ></span>
+
+          <!-- iOS Liquid Glass interactive water droplet -->
+          <span
+            data-nav-droplet
+            aria-hidden="true"
+            class="nav-liquid-droplet"
+          ></span>
+
+          <ul
+            role="list"
+            class="relative z-10 flex items-center justify-end gap-0 sm:gap-1"
+          >
+            <li>
+              <a
+                href="#about-me"
+                data-nav-link
+                class="nav-link inline-flex items-center justify-center min-h-9 sm:min-h-10 px-2 sm:px-3.5 rounded-full text-[11px] sm:text-[13px] font-medium whitespace-nowrap"
+              >
+                About
+              </a>
+            </li>
+            <li>
+              <a
+                href="#skills"
+                data-nav-link
+                class="nav-link inline-flex items-center justify-center min-h-9 sm:min-h-10 px-2 sm:px-3.5 rounded-full text-[11px] sm:text-[13px] font-medium whitespace-nowrap"
+              >
+                Focus
+              </a>
+            </li>
+            <li>
+              <a
+                href="#projects"
+                data-nav-link
+                class="nav-link inline-flex items-center justify-center min-h-9 sm:min-h-10 px-2 sm:px-3.5 rounded-full text-[11px] sm:text-[13px] font-medium whitespace-nowrap"
+              >
+                Projects
+              </a>
+            </li>
+            <li>
+              <a
+                href="#education"
+                data-nav-link
+                class="nav-link inline-flex items-center justify-center min-h-9 sm:min-h-10 px-2 sm:px-3.5 rounded-full text-[11px] sm:text-[13px] font-medium whitespace-nowrap"
+              >
+                Honors
+              </a>
+            </li>
+            <li>
+              <a
+                href="#contact"
+                data-nav-link
+                class="nav-link inline-flex items-center justify-center min-h-9 sm:min-h-10 px-2 sm:px-3.5 rounded-full text-[11px] sm:text-[13px] font-medium whitespace-nowrap"
+              >
+                Contact
+              </a>
+            </li>
+          </ul>
+        </div>
       </nav>
     </header>
 
     <main class="relative overflow-x-clip">
-      <!-- banner -->
+      <!-- Hero -->
       <section
         id="home"
-        class="relative min-h-screen min-h-dvh w-full flex flex-col justify-center items-center overflow-hidden"
+        class="relative min-h-screen min-h-dvh w-full flex flex-col justify-between px-6 sm:px-10 lg:px-16 pt-32 pb-10"
       >
         <div
-          aria-hidden="true"
-          class="absolute inset-0 z-0 bg-[url('/banner.avif')] bg-cover bg-center bg-no-repeat opacity-85"
-        ></div>
-        <div
-          aria-hidden="true"
-          class="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-transparent to-[#09090d]"
-        ></div>
-
-        <div
-          class="relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 pt-28 pb-20 text-left"
+          data-hero-stage
+          class="hero-stage relative z-10 w-full max-w-5xl mx-auto my-auto py-12"
         >
-          <div class="banner-badge mb-6">
-            <span
-              class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-medium uppercase tracking-[0.2em] bg-teal-400/15 border border-teal-300/30 text-teal-200 backdrop-blur-md"
-            >
-              <span
-                aria-hidden="true"
-                class="w-1.5 h-1.5 rounded-full bg-teal-300"
-              ></span>
-              Aspiring Web &amp; App Developer &bull; Da Nang
-            </span>
-          </div>
-
           <h1
-            class="banner-text font-display text-[clamp(2.35rem,1.45rem+3.8vw,5rem)] leading-[1.06] tracking-tight font-bold text-white mb-6"
+            class="hero-enter font-display text-[clamp(2.75rem,1.4rem+5.2vw,5.6rem)] leading-[1.03] tracking-[-0.03em] font-bold text-white max-w-4xl text-balance mb-7"
           >
-            <span
-              class="block text-zinc-300 font-medium text-[0.52em] uppercase tracking-[0.18em] mb-2"
-            >
-              Hi, my name is
-            </span>
-            <span class="block">
-              Nguyễn Anh Dũng<span class="text-[#FF6B9D]">.</span>
-            </span>
+            Nguyễn Anh Dũng<span class="text-[#FF6B9D]">.</span>
           </h1>
 
           <p
-            class="banner-text text-base sm:text-xl font-light text-zinc-300/90 max-w-2xl leading-relaxed mb-10"
+            class="hero-enter hero-enter-delay-1 text-lg sm:text-2xl font-light text-zinc-300 max-w-2xl leading-[1.55] mb-11"
           >
-            Born and based in Da Nang, Vietnam. I'm an undergraduate at
-            <span class="whitespace-nowrap text-white font-normal">VN-UK</span>
-            passionate about web &amp; app design, clean frontend architecture,
-            and vibe coding.
+            Software Engineering &amp; Computer Science student at
+            <span class="text-white font-normal whitespace-nowrap">VN-UK</span>
+            &mdash; focused on AI Engineering, Web &amp; App Development,
+            Systems, and Databases.
           </p>
 
-          <div class="banner-cta flex flex-wrap items-center gap-3.5 sm:gap-4">
+          <div
+            class="hero-enter hero-enter-delay-2 flex flex-wrap items-center gap-3.5"
+          >
             <a
               href="#projects"
-              class="btn-rose inline-flex items-center justify-center min-h-12 px-8 py-3.5 rounded-full text-sm sm:text-base font-semibold tracking-wide"
+              class="btn-rose inline-flex items-center justify-center min-h-12 px-8 py-3 rounded-full text-sm sm:text-base font-semibold tracking-tight"
             >
-              Explore Projects
+              Selected Work
             </a>
             <a
-              href="#about-me"
-              class="btn-glass inline-flex items-center justify-center min-h-12 px-8 py-3.5 rounded-full text-sm sm:text-base font-medium tracking-wide"
+              href="#contact"
+              class="btn-glass inline-flex items-center justify-center min-h-12 px-7 py-3 rounded-full text-sm sm:text-base font-medium tracking-tight"
             >
-              About Me
+              Get in Touch
             </a>
           </div>
         </div>
-      </section>
-      <!-- banner ./ -->
 
-      <!-- about me -->
+        <!-- Grounded bottom index strip -->
+        <div
+          class="relative z-10 w-full max-w-5xl mx-auto pt-6 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-xs text-zinc-400"
+        >
+          <span>Da Nang, Vietnam</span>
+          <span>Third Prize &middot; InTE - VNUK 2026&ndash;2027</span>
+          <a
+            href="https://github.com/Nad1406"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-zinc-300 hover:text-[#FF85AD] transition-colors"
+          >
+            github.com/Nad1406
+          </a>
+        </div>
+      </section>
+
+      <!-- About -->
       <section
         id="about-me"
+        class="relative w-full py-28 sm:py-36 px-6 sm:px-10 lg:px-16"
+      >
+        <div class="relative z-10 w-full max-w-5xl mx-auto">
+          <h2 class="sr-only">About</h2>
+
+          <!-- Apple-style scroll-illuminated engineering thesis -->
+          <p
+            data-apple-statement
+            class="apple-statement font-display text-[clamp(1.65rem,1.1rem+2.2vw,2.95rem)] leading-[1.24] tracking-[-0.025em] font-semibold text-white max-w-4xl mb-20 sm:mb-24 text-balance"
+          >
+            I combine system thinking, database fundamentals, and applied AI to
+            ship clean web and application software &mdash; pairing AI-native
+            speed with engineering discipline.
+          </p>
+
+          <div
+            data-apple-rise
+            class="apple-rise grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start"
+          >
+            <div class="lg:col-span-5">
+              <div
+                data-apple-parallax
+                class="apple-clip-frame apple-parallax relative overflow-hidden rounded-2xl border border-white/[0.12] bg-white/[0.03]"
+              >
+                <picture>
+                  <source srcset="/imgs/avatar.avif" type="image/avif" />
+                  <source srcset="/imgs/avatar.webp" type="image/webp" />
+                  <img
+                    class="w-full aspect-square object-cover bg-zinc-900"
+                    src="/imgs/avatar.webp"
+                    alt="Portrait of Nguyễn Anh Dũng"
+                    width="560"
+                    height="560"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col justify-between">
+              <p class="text-base sm:text-lg font-light text-zinc-300 leading-[1.72] max-w-[58ch]">
+                Currently pursuing Computer Science and Software Engineering, my
+                work sits between interface craft and backend structure &mdash;
+                from browser-based AI tools and study workspaces to a
+                competition-winning student recruitment platform built for the
+                VNUK Innovation Challenge.
+              </p>
+
+              <dl
+                class="mt-10 pt-8 border-t border-white/[0.1] grid grid-cols-2 gap-x-8 gap-y-6 text-sm"
+              >
+                <div>
+                  <dt class="text-zinc-500 text-xs mb-1">Alias</dt>
+                  <dd class="text-zinc-100 font-medium">nad &middot; @Nad1406</dd>
+                </div>
+                <div>
+                  <dt class="text-zinc-500 text-xs mb-1">Major</dt>
+                  <dd class="text-zinc-100 font-medium">Software Engineering &amp; CS</dd>
+                </div>
+                <div>
+                  <dt class="text-zinc-500 text-xs mb-1">Born</dt>
+                  <dd class="text-zinc-100 font-medium tabular-nums">14/06/2006</dd>
+                </div>
+                <div>
+                  <dt class="text-zinc-500 text-xs mb-1">Recognition</dt>
+                  <dd class="text-[#FF9EC0] font-medium">3rd Prize &middot; InTE - VNUK</dd>
+                </div>
+              </dl>
+
+              <div class="mt-9 flex flex-wrap items-center gap-3">
+                <a
+                  href="https://github.com/Nad1406"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-rose inline-flex items-center justify-center min-h-11 px-6 py-2.5 rounded-full text-sm font-semibold"
+                >
+                  GitHub (@Nad1406)
+                </a>
+                <a
+                  href="https://www.facebook.com/anhdung140606/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-glass inline-flex items-center justify-center min-h-11 px-6 py-2.5 rounded-full text-sm font-medium"
+                >
+                  Facebook
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Engineering Focus -->
+      <section
+        id="skills"
         class="relative w-full py-24 sm:py-32 px-6 sm:px-10 lg:px-16"
       >
         <div class="relative z-10 w-full max-w-5xl mx-auto">
-          <div class="section-title text-center lg:text-left mb-10 sm:mb-12">
-            <p
-              class="text-xs font-medium uppercase tracking-[0.22em] text-teal-300 mb-3"
-            >
-              01 / About Me
-            </p>
-            <h2
-              class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white"
-            >
-              Aspiring Web &amp; App Developer
-            </h2>
-          </div>
+          <h2
+            data-apple-rise
+            class="apple-rise font-display text-3xl sm:text-5xl font-bold tracking-[-0.025em] text-white mb-12 sm:mb-14"
+          >
+            Engineering Focus
+          </h2>
 
           <div
-            class="glass-panel section-content rounded-[28px] p-6 sm:p-10 lg:p-12"
+            data-apple-rise
+            class="apple-rise crystal-surface rounded-2xl divide-y divide-white/[0.09]"
           >
             <div
-              class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 items-center"
+              class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 p-6 sm:p-8 items-baseline"
             >
-              <div class="col-span-1 flex justify-center">
-                <div
-                  class="p-2 rounded-3xl bg-white/[0.04] border border-white/10 shadow-2xl shadow-black/60"
-                >
-                  <picture>
-                    <source srcset="/imgs/avatar.avif" type="image/avif" />
-                    <source srcset="/imgs/avatar.webp" type="image/webp" />
-                    <img
-                      class="w-52 h-52 sm:w-60 sm:h-60 lg:w-64 lg:h-64 aspect-square object-cover rounded-2xl bg-zinc-900"
-                      src="/imgs/avatar.webp"
-                      alt="Portrait of Nguyễn Anh Dũng"
-                      width="288"
-                      height="288"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </picture>
-                </div>
-              </div>
+              <h3 class="md:col-span-4 font-display text-lg sm:text-xl font-semibold text-white">
+                AI Engineering
+              </h3>
+              <p class="md:col-span-5 text-sm sm:text-[15px] text-zinc-300 font-light leading-relaxed">
+                Studying applied machine learning, model integration, and
+                privacy-first in-browser AI inference for real user workflows.
+              </p>
+              <p class="md:col-span-3 md:text-right text-xs sm:text-sm text-teal-200/90 font-medium">
+                Python &middot; Client-Side AI
+              </p>
+            </div>
 
-              <div
-                class="col-span-1 lg:col-span-2 flex flex-col items-center lg:items-start text-center lg:text-left"
-              >
-                <p
-                  class="text-base sm:text-lg font-light text-zinc-200 leading-relaxed mb-4 max-w-2xl"
-                >
-                  Hi! I'm <span class="font-medium text-white">Nguyễn Anh Dũng</span>
-                  (also known as <span class="text-[#FF85AD] font-medium">Nad1406</span>)
-                  — born on June 14, 2006, and raised in the coastal city of Da
-                  Nang, Vietnam.
-                </p>
-                <p
-                  class="text-base sm:text-lg font-light text-zinc-300 leading-relaxed mb-6 max-w-2xl"
-                >
-                  I'm an aspiring web and application developer currently
-                  studying at the VN-UK Institute for Research and Executive
-                  Education. I love turning creative ideas into polished,
-                  user-friendly web apps and interactive experiences through
-                  thoughtful UI/UX design, modern web technologies, and
-                  AI-assisted vibe coding.
-                </p>
+            <div
+              class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 p-6 sm:p-8 items-baseline"
+            >
+              <h3 class="md:col-span-4 font-display text-lg sm:text-xl font-semibold text-white">
+                Web &amp; App Design &amp; Development
+              </h3>
+              <p class="md:col-span-5 text-sm sm:text-[15px] text-zinc-300 font-light leading-relaxed">
+                Building responsive web applications with clean visual
+                hierarchy, accessible markup, and smooth interactive motion.
+              </p>
+              <p class="md:col-span-3 md:text-right text-xs sm:text-sm text-zinc-200 font-medium">
+                React &middot; TypeScript &middot; Tailwind &middot; Vite
+              </p>
+            </div>
 
-                <ul
-                  role="list"
-                  class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-8"
-                >
-                  <li
-                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-teal-200 bg-teal-400/10 border border-teal-300/20"
-                  >
-                    <svg
-                      aria-hidden="true"
-                      class="w-3.5 h-3.5"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                      <line x1="16" y1="2" x2="16" y2="6"></line>
-                      <line x1="8" y1="2" x2="8" y2="6"></line>
-                      <line x1="3" y1="10" x2="21" y2="10"></line>
-                    </svg>
-                    14/06/2006
-                  </li>
-                  <li
-                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-pink-200 bg-[#FF6B9D]/10 border border-[#FF6B9D]/25"
-                  >
-                    <svg
-                      aria-hidden="true"
-                      class="w-3.5 h-3.5"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                      <circle cx="12" cy="10" r="3"></circle>
-                    </svg>
-                    Da Nang, Vietnam
-                  </li>
-                  <li
-                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-zinc-200 bg-white/[0.06] border border-white/10"
-                  >
-                    <svg
-                      aria-hidden="true"
-                      class="w-3.5 h-3.5"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <polyline points="16 18 22 12 16 6"></polyline>
-                      <polyline points="8 6 2 12 8 18"></polyline>
-                    </svg>
-                    Aspiring Web &amp; App Dev
-                  </li>
-                </ul>
+            <div
+              class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 p-6 sm:p-8 items-baseline"
+            >
+              <h3 class="md:col-span-4 font-display text-lg sm:text-xl font-semibold text-white">
+                System Engineering &amp; Databases
+              </h3>
+              <p class="md:col-span-5 text-sm sm:text-[15px] text-zinc-300 font-light leading-relaxed">
+                Applying software architecture, system engineering workflows,
+                and relational schema design across academic and team projects.
+              </p>
+              <p class="md:col-span-3 md:text-right text-xs sm:text-sm text-zinc-300 font-medium">
+                Systems &middot; SQL &middot; Architecture
+              </p>
+            </div>
 
-                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
-                  <a
-                    href="https://github.com/Nad1406"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-rose inline-flex items-center justify-center min-h-12 px-7 py-3 rounded-full text-sm font-semibold tracking-wide"
-                  >
-                    GitHub (@Nad1406)
-                  </a>
-                  <a
-                    href="https://www.facebook.com/anhdung140606/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-glass inline-flex items-center justify-center min-h-12 px-7 py-3 rounded-full text-sm font-medium tracking-wide"
-                  >
-                    Facebook
-                  </a>
-                </div>
-              </div>
+            <div
+              class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 p-6 sm:p-8 items-baseline"
+            >
+              <h3 class="md:col-span-4 font-display text-lg sm:text-xl font-semibold text-white">
+                Vibe-Coding as a Software Engineer
+              </h3>
+              <p class="md:col-span-5 text-sm sm:text-[15px] text-zinc-300 font-light leading-relaxed">
+                Using AI-assisted development at high velocity while enforcing
+                engineering rigor: clear specs, architecture review, and
+                disciplined debugging.
+              </p>
+              <p class="md:col-span-3 md:text-right text-xs sm:text-sm text-[#FF9EC0] font-medium">
+                AI-Native &middot; Review &middot; Shipping
+              </p>
             </div>
           </div>
         </div>
       </section>
-      <!-- about me ./ -->
 
-      <!-- skills -->
-      <section
-        id="skills"
-        class="relative w-full py-20 sm:py-28 px-6 sm:px-10 lg:px-16"
-      >
-        <div class="relative z-10 w-full max-w-5xl mx-auto">
-          <div class="section-title text-center lg:text-left mb-10 sm:mb-12">
-            <p
-              class="text-xs font-medium uppercase tracking-[0.22em] text-teal-300 mb-3"
-            >
-              02 / Skills &amp; Tech Stack
-            </p>
-            <h2
-              class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white"
-            >
-              Design, Development &amp; Vibe Coding
-            </h2>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-            <article class="glass-card reveal-card rounded-[24px] p-7">
-              <div
-                aria-hidden="true"
-                class="w-11 h-11 rounded-full bg-[#FF6B9D]/15 border border-[#FF6B9D]/30 flex items-center justify-center text-[#FF85AD] mb-5"
-              >
-                <svg
-                  class="w-5 h-5"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"></path>
-                  <path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"></path>
-                </svg>
-              </div>
-              <h3 class="font-display text-xl font-semibold text-white mb-2">
-                Vibe Coding &amp; AI Workflow
-              </h3>
-              <p class="text-sm text-zinc-400 font-light leading-relaxed mb-5">
-                Transforming concepts into working products rapidly through
-                AI-assisted development, structured prompting, and iterative
-                refinement.
-              </p>
-              <ul role="list" class="flex flex-wrap gap-2">
-                <li
-                  class="px-3 py-1 rounded-full text-xs text-pink-200 bg-[#FF6B9D]/10 border border-[#FF6B9D]/25"
-                >
-                  Vibe Coding
-                </li>
-                <li
-                  class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                >
-                  AI-Assisted Dev
-                </li>
-                <li
-                  class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                >
-                  Rapid Prototyping
-                </li>
-                <li
-                  class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                >
-                  Clean Architecture
-                </li>
-              </ul>
-            </article>
-
-            <article class="glass-card reveal-card rounded-[24px] p-7">
-              <div
-                aria-hidden="true"
-                class="w-11 h-11 rounded-full bg-teal-400/15 border border-teal-300/30 flex items-center justify-center text-teal-300 mb-5"
-              >
-                <svg
-                  class="w-5 h-5"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <polyline points="16 18 22 12 16 6"></polyline>
-                  <polyline points="8 6 2 12 8 18"></polyline>
-                </svg>
-              </div>
-              <h3 class="font-display text-xl font-semibold text-white mb-2">
-                Web &amp; App Development
-              </h3>
-              <p class="text-sm text-zinc-400 font-light leading-relaxed mb-5">
-                Building fast, interactive web applications, 3D browser games,
-                and on-device AI experiences with modern JavaScript ecosystems.
-              </p>
-              <ul role="list" class="flex flex-wrap gap-2">
-                <li
-                  class="px-3 py-1 rounded-full text-xs text-teal-200 bg-teal-400/10 border border-teal-300/20"
-                >
-                  React
-                </li>
-                <li
-                  class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                >
-                  TypeScript
-                </li>
-                <li
-                  class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                >
-                  JavaScript
-                </li>
-                <li
-                  class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                >
-                  Three.js
-                </li>
-                <li
-                  class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                >
-                  HTML5 &amp; CSS3
-                </li>
-                <li
-                  class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                >
-                  Python
-                </li>
-              </ul>
-            </article>
-
-            <article class="glass-card reveal-card rounded-[24px] p-7">
-              <div
-                aria-hidden="true"
-                class="w-11 h-11 rounded-full bg-sky-400/15 border border-sky-300/30 flex items-center justify-center text-sky-300 mb-5"
-              >
-                <svg
-                  class="w-5 h-5"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <rect x="3" y="3" width="18" height="18" rx="4"></rect>
-                  <path d="M9 3v18"></path>
-                </svg>
-              </div>
-              <h3 class="font-display text-xl font-semibold text-white mb-2">
-                UI/UX &amp; Product Design
-              </h3>
-              <p class="text-sm text-zinc-400 font-light leading-relaxed mb-5">
-                Crafting minimalist dark-mode and glassmorphic interfaces with
-                responsive layouts, accessible markup, and smooth motion.
-              </p>
-              <ul role="list" class="flex flex-wrap gap-2">
-                <li
-                  class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                >
-                  Web &amp; App Design
-                </li>
-                <li
-                  class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                >
-                  Tailwind CSS
-                </li>
-                <li
-                  class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                >
-                  Responsive UI
-                </li>
-                <li
-                  class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                >
-                  Vite
-                </li>
-                <li
-                  class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                >
-                  Git &amp; GitHub
-                </li>
-                <li
-                  class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                >
-                  Vercel
-                </li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
-      <!-- skills ./ -->
-
-      <!-- projects -->
+      <!-- Projects -->
       <section
         id="projects"
-        class="relative w-full py-20 sm:py-28 px-6 sm:px-10 lg:px-16"
+        class="relative w-full py-24 sm:py-32 px-6 sm:px-10 lg:px-16"
       >
         <div class="relative z-10 w-full max-w-5xl mx-auto">
           <div
-            class="section-title flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 text-center lg:text-left mb-12"
+            data-apple-rise
+            class="apple-rise flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12 sm:mb-14"
           >
-            <div>
-              <p
-                class="text-xs font-medium uppercase tracking-[0.22em] text-teal-300 mb-3"
-              >
-                03 / Portfolio
-              </p>
-              <h2
-                class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white"
-              >
-                Selected Projects
-              </h2>
-            </div>
-
+            <h2
+              class="font-display text-3xl sm:text-5xl font-bold tracking-[-0.025em] text-white"
+            >
+              Selected Work
+            </h2>
             <a
               href="https://github.com/Nad1406"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-glass self-center lg:self-auto inline-flex items-center justify-center min-h-10 px-5 py-2 rounded-full text-xs sm:text-sm font-medium"
+              class="text-sm font-medium text-zinc-300 hover:text-[#FF85AD] underline decoration-white/25 hover:decoration-[#FF85AD] underline-offset-4 transition-colors self-start sm:self-auto"
             >
-              More on GitHub (@Nad1406)
+              GitHub Repositories &#8599;
             </a>
           </div>
 
-          <!-- Personal Projects -->
-          <div class="mb-14">
-            <div
-              class="section-title flex flex-wrap items-center justify-center lg:justify-between gap-3 mb-6"
-            >
-              <h3 class="font-display text-xl sm:text-2xl font-semibold text-white">
-                Personal Projects
-              </h3>
-              <span
-                class="px-3.5 py-1 rounded-full text-xs font-medium text-pink-200 bg-[#FF6B9D]/10 border border-[#FF6B9D]/25"
-              >
-                Independent Builds &amp; Creative Experiments
-              </span>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <!-- VALORANDOM -->
-              <article
-                class="glass-card reveal-card rounded-[24px] overflow-hidden flex flex-col"
-              >
-                <div
-                  aria-hidden="true"
-                  class="h-36 relative bg-gradient-to-br from-[#341323] via-[#15131f] to-[#0e1922] p-6 flex items-end border-b border-white/10"
-                >
-                  <span
-                    class="px-3 py-1 rounded-full text-[11px] font-medium uppercase tracking-[0.16em] bg-[#FF6B9D]/20 text-pink-200 border border-[#FF6B9D]/30"
-                  >
-                    Personal &bull; Web App
-                  </span>
-                </div>
-
-                <div class="p-7 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h4 class="font-display text-2xl font-bold text-white mb-2.5">
-                      VALORANDOM
-                    </h4>
-                    <p
-                      class="text-sm text-zinc-300 font-light leading-relaxed mb-5"
-                    >
-                      A fast, tactical VALORANT randomizer built for solo
-                      players and 5-stack squads. Roll conflict-free team
-                      compositions, maps, and weapon loadouts, then share your
-                      squad setup in one click.
-                    </p>
-                    <ul role="list" class="flex flex-wrap gap-2 mb-6">
-                      <li
-                        class="px-3 py-1 rounded-full text-xs text-teal-200 bg-teal-400/10 border border-teal-300/20"
-                      >
-                        React
-                      </li>
-                      <li
-                        class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                      >
-                        TypeScript
-                      </li>
-                      <li
-                        class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                      >
-                        Tailwind CSS
-                      </li>
-                      <li
-                        class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                      >
-                        Vite
-                      </li>
-                    </ul>
-                  </div>
-
-                  <div class="flex flex-wrap items-center gap-3">
-                    <a
-                      href="https://valorandom-vn.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn-rose inline-flex items-center justify-center min-h-10 px-5 py-2 rounded-full text-xs sm:text-sm font-semibold"
-                    >
-                      Live App
-                    </a>
-                    <a
-                      href="https://github.com/Nad1406/Valorandom"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn-glass inline-flex items-center justify-center min-h-10 px-5 py-2 rounded-full text-xs sm:text-sm font-medium"
-                    >
-                      GitHub
-                    </a>
-                  </div>
-                </div>
-              </article>
-
-              <!-- Hưng Chạy Deadline -->
-              <article
-                class="glass-card reveal-card rounded-[24px] overflow-hidden flex flex-col"
-              >
-                <div
-                  aria-hidden="true"
-                  class="h-36 relative bg-gradient-to-br from-[#271832] via-[#15121d] to-[#2c1914] p-6 flex items-end border-b border-white/10"
-                >
-                  <span
-                    class="px-3 py-1 rounded-full text-[11px] font-medium uppercase tracking-[0.16em] bg-[#FF6B9D]/20 text-pink-200 border border-[#FF6B9D]/30"
-                  >
-                    Personal &bull; 3D Horror Game
-                  </span>
-                </div>
-
-                <div class="p-7 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h4 class="font-display text-2xl font-bold text-white mb-2.5">
-                      Hưng Chạy Deadline
-                    </h4>
-                    <p
-                      class="text-sm text-zinc-300 font-light leading-relaxed mb-5"
-                    >
-                      A 3D first-person PSX-style psychological horror web game
-                      where a university student pulls an all-nighter in Room
-                      404, racing to finish a final project before 4:00 AM amid
-                      eerie anomalies.
-                    </p>
-                    <ul role="list" class="flex flex-wrap gap-2 mb-6">
-                      <li
-                        class="px-3 py-1 rounded-full text-xs text-pink-200 bg-[#FF6B9D]/10 border border-[#FF6B9D]/25"
-                      >
-                        Three.js (WebGL)
-                      </li>
-                      <li
-                        class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                      >
-                        JavaScript
-                      </li>
-                      <li
-                        class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                      >
-                        3D Game
-                      </li>
-                      <li
-                        class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                      >
-                        Vite
-                      </li>
-                    </ul>
-                  </div>
-
-                  <div class="flex flex-wrap items-center gap-3">
-                    <a
-                      href="https://hungchaydeadline.vercel.app"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn-rose inline-flex items-center justify-center min-h-10 px-5 py-2 rounded-full text-xs sm:text-sm font-semibold"
-                    >
-                      Play Live
-                    </a>
-                    <a
-                      href="https://github.com/Nad1406/Hungchaydeadline"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn-glass inline-flex items-center justify-center min-h-10 px-5 py-2 rounded-full text-xs sm:text-sm font-medium"
-                    >
-                      GitHub
-                    </a>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </div>
-
           <!-- University Team Projects (VN-UK) -->
-          <div>
-            <div
-              class="section-title flex flex-wrap items-center justify-center lg:justify-between gap-3 mb-6"
-            >
-              <h3 class="font-display text-xl sm:text-2xl font-semibold text-white">
-                University Team Projects (VN-UK)
+          <div class="mb-14">
+            <div class="flex items-baseline justify-between gap-4 mb-6">
+              <h3 class="font-display text-lg sm:text-xl font-semibold text-zinc-100">
+                University Team Projects &mdash; VN-UK
               </h3>
-              <span
-                class="px-3.5 py-1 rounded-full text-xs font-medium text-teal-200 bg-teal-400/10 border border-teal-300/20"
-              >
-                Collaborative Coursework at VN-UK Institute
-              </span>
+              <span class="text-xs text-zinc-400">Coursework Builds</span>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <!-- SignLingo AI -->
               <article
-                class="glass-card reveal-card rounded-[24px] overflow-hidden flex flex-col"
+                data-apple-rise
+                class="apple-rise crystal-surface crystal-interactive rounded-2xl p-7 sm:p-8 flex flex-col justify-between"
               >
-                <div
-                  aria-hidden="true"
-                  class="h-36 relative bg-gradient-to-br from-teal-950 via-[#101c22] to-[#13262b] p-6 flex items-end border-b border-white/10"
-                >
-                  <span
-                    class="px-3 py-1 rounded-full text-[11px] font-medium uppercase tracking-[0.16em] bg-teal-400/20 text-teal-200 border border-teal-300/30"
-                  >
-                    VN-UK Team &bull; Intro to AI
-                  </span>
-                </div>
-
-                <div class="p-7 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h4 class="font-display text-2xl font-bold text-white mb-2.5">
-                      SignLingo AI
-                    </h4>
-                    <p
-                      class="text-sm text-zinc-300 font-light leading-relaxed mb-5"
-                    >
-                      A Duolingo-inspired web platform for learning the American
-                      Sign Language (ASL) alphabet via webcam, using real-time
-                      in-browser AI hand-sign recognition so camera video never
-                      leaves the learner's device.
-                    </p>
-                    <ul role="list" class="flex flex-wrap gap-2 mb-6">
-                      <li
-                        class="px-3 py-1 rounded-full text-xs text-teal-200 bg-teal-400/10 border border-teal-300/20"
-                      >
-                        In-Browser AI
-                      </li>
-                      <li
-                        class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                      >
-                        JavaScript
-                      </li>
-                      <li
-                        class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                      >
-                        TypeScript
-                      </li>
-                      <li
-                        class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                      >
-                        Python
-                      </li>
-                    </ul>
+                <div>
+                  <div class="flex items-center justify-between gap-3 text-xs text-teal-200/90 mb-5">
+                    <span>VN-UK &middot; Intro to AI</span>
+                    <span class="text-zinc-500">Web App</span>
                   </div>
 
-                  <div class="flex flex-wrap items-center gap-3">
+                  <h4 class="font-display text-2xl sm:text-[26px] font-bold tracking-[-0.02em] text-white mb-3">
+                    SignLingo AI
+                  </h4>
+
+                  <p class="text-sm sm:text-[15px] text-zinc-300 font-light leading-[1.68] mb-6">
+                    Interactive web platform for learning the ASL alphabet via
+                    webcam, running real-time hand-sign inference directly in
+                    the browser so camera frames never leave the user's device.
+                  </p>
+                </div>
+
+                <div class="pt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
+                  <span class="text-xs text-zinc-400">
+                    In-Browser AI &middot; JS &middot; TypeScript &middot; Python
+                  </span>
+                  <div class="flex items-center gap-4 text-sm font-medium">
                     <a
                       href="https://signlingo-vn.vercel.app"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="btn-rose inline-flex items-center justify-center min-h-10 px-5 py-2 rounded-full text-xs sm:text-sm font-semibold"
+                      class="text-[#FF85AD] hover:text-[#FFB3CE] transition-colors"
                     >
-                      Live App
+                      Live &#8599;
                     </a>
                     <a
                       href="https://github.com/Nyanta-dotcom/SignLingo"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="btn-glass inline-flex items-center justify-center min-h-10 px-5 py-2 rounded-full text-xs sm:text-sm font-medium"
+                      class="text-zinc-300 hover:text-white transition-colors"
                     >
-                      GitHub
+                      GitHub &#8599;
                     </a>
                   </div>
                 </div>
@@ -835,198 +460,188 @@
 
               <!-- FocusFlow -->
               <article
-                class="glass-card reveal-card rounded-[24px] overflow-hidden flex flex-col"
+                data-apple-rise
+                class="apple-rise crystal-surface crystal-interactive rounded-2xl p-7 sm:p-8 flex flex-col justify-between"
               >
-                <div
-                  aria-hidden="true"
-                  class="h-36 relative bg-gradient-to-br from-[#161c33] via-[#13141f] to-[#291524] p-6 flex items-end border-b border-white/10"
-                >
-                  <span
-                    class="px-3 py-1 rounded-full text-[11px] font-medium uppercase tracking-[0.16em] bg-teal-400/20 text-teal-200 border border-teal-300/30"
-                  >
-                    VN-UK Team &bull; Productivity
-                  </span>
-                </div>
-
-                <div class="p-7 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h4 class="font-display text-2xl font-bold text-white mb-2.5">
-                      FocusFlow
-                    </h4>
-                    <p
-                      class="text-sm text-zinc-300 font-light leading-relaxed mb-5"
-                    >
-                      An aesthetic customizable workspace and Pomodoro focus
-                      timer featuring themeable environments, browser-synthesized
-                      ambient soundscapes, task tracking, and focus analytics.
-                    </p>
-                    <ul role="list" class="flex flex-wrap gap-2 mb-6">
-                      <li
-                        class="px-3 py-1 rounded-full text-xs text-teal-200 bg-teal-400/10 border border-teal-300/20"
-                      >
-                        TypeScript
-                      </li>
-                      <li
-                        class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                      >
-                        Web Audio
-                      </li>
-                      <li
-                        class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                      >
-                        Custom Themes
-                      </li>
-                      <li
-                        class="px-3 py-1 rounded-full text-xs text-zinc-200 bg-white/[0.06] border border-white/10"
-                      >
-                        SQL
-                      </li>
-                    </ul>
+                <div>
+                  <div class="flex items-center justify-between gap-3 text-xs text-teal-200/90 mb-5">
+                    <span>VN-UK &middot; Team Project</span>
+                    <span class="text-zinc-500">Productivity</span>
                   </div>
 
-                  <div class="flex flex-wrap items-center gap-3">
+                  <h4 class="font-display text-2xl sm:text-[26px] font-bold tracking-[-0.02em] text-white mb-3">
+                    FocusFlow
+                  </h4>
+
+                  <p class="text-sm sm:text-[15px] text-zinc-300 font-light leading-[1.68] mb-6">
+                    Customizable study workspace and Pomodoro timer featuring
+                    synthesized Web Audio ambient soundscapes, themeable focus
+                    modes, task tracking, and session analytics.
+                  </p>
+                </div>
+
+                <div class="pt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
+                  <span class="text-xs text-zinc-400">
+                    TypeScript &middot; Web Audio &middot; SQL
+                  </span>
+                  <div class="flex items-center gap-4 text-sm font-medium">
                     <a
                       href="https://focus-flow-two-wheat.vercel.app"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="btn-rose inline-flex items-center justify-center min-h-10 px-5 py-2 rounded-full text-xs sm:text-sm font-semibold"
+                      class="text-[#FF85AD] hover:text-[#FFB3CE] transition-colors"
                     >
-                      Live App
+                      Live &#8599;
                     </a>
                     <a
                       href="https://github.com/kitalikedev/FocusFlow"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="btn-glass inline-flex items-center justify-center min-h-10 px-5 py-2 rounded-full text-xs sm:text-sm font-medium"
+                      class="text-zinc-300 hover:text-white transition-colors"
                     >
-                      GitHub
+                      GitHub &#8599;
                     </a>
                   </div>
                 </div>
               </article>
             </div>
           </div>
-        </div>
-      </section>
-      <!-- projects ./ -->
 
-      <!-- education -->
-      <section
-        id="education"
-        class="relative w-full py-20 sm:py-28 px-6 sm:px-10 lg:px-16"
-      >
-        <div class="relative z-10 w-full max-w-5xl mx-auto">
-          <div class="section-title text-center lg:text-left mb-10 sm:mb-12">
-            <p
-              class="text-xs font-medium uppercase tracking-[0.22em] text-teal-300 mb-3"
-            >
-              04 / Education
-            </p>
-            <h2
-              class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white"
-            >
-              Academic Journey
-            </h2>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <article class="glass-card reveal-card rounded-[24px] p-7 sm:p-8">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <span
-                  class="px-3 py-1 rounded-full text-xs font-medium text-teal-200 bg-teal-400/10 border border-teal-300/20"
-                >
-                  Undergraduate &bull; Present
-                </span>
-                <span class="text-xs text-zinc-400">Da Nang, Vietnam</span>
-              </div>
-              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-1.5">
-                VN-UK Institute for Research and Executive Education
-              </h3>
-              <p class="text-sm font-medium text-zinc-400 mb-4">
-                The University of Danang
-              </p>
-              <p class="text-sm text-zinc-300 font-light leading-relaxed">
-                Pursuing a Bachelor's degree with coursework in Web Design &amp;
-                Development, Artificial Intelligence, and Software Engineering,
-                collaborating on team-driven software projects.
-              </p>
-            </article>
-
-            <article class="glass-card reveal-card rounded-[24px] p-7 sm:p-8">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <span
-                  class="px-3 py-1 rounded-full text-xs font-medium text-pink-200 bg-[#FF6B9D]/10 border border-[#FF6B9D]/25"
-                >
-                  12/12 Completed
-                </span>
-                <span class="text-xs text-zinc-400">Da Nang, Vietnam</span>
-              </div>
-              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-1.5">
-                High School Diploma &mdash; 12/12 General Education
-              </h3>
-              <p class="text-sm font-medium text-zinc-400 mb-4">
-                Vietnamese National Secondary Program
-              </p>
-              <p class="text-sm text-zinc-300 font-light leading-relaxed">
-                Successfully completed the full 12/12 Vietnamese national
-                secondary education program, building a strong foundation in
-                mathematics, logical problem-solving, and computing.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-      <!-- education ./ -->
-
-      <!-- contact -->
-      <section
-        id="contact"
-        class="relative w-full py-24 sm:py-32 px-6 sm:px-10 lg:px-16"
-      >
-        <div class="relative z-10 w-full max-w-3xl mx-auto">
+          <!-- Personal Projects — Public Soon -->
           <div
-            class="glass-panel section-content rounded-[32px] px-6 py-12 sm:p-14 text-center flex flex-col items-center"
+            data-apple-rise
+            class="apple-rise crystal-surface rounded-2xl px-7 py-7 sm:px-8 sm:py-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6"
           >
-            <div class="section-title">
-              <p
-                class="text-xs font-medium uppercase tracking-[0.22em] text-teal-300 mb-3"
-              >
-                05 / Contact
+            <div class="max-w-xl">
+              <div class="flex items-center gap-3 mb-2">
+                <h3 class="font-display text-lg sm:text-xl font-semibold text-white">
+                  Personal Projects
+                </h3>
+                <span class="text-xs font-medium text-[#FF85AD]">
+                  &middot; Public Soon
+                </span>
+              </div>
+              <p class="text-sm sm:text-[15px] text-zinc-400 font-light leading-relaxed">
+                Independent web, AI, and system builds are currently in private
+                development and will be published soon.
               </p>
-              <h2
-                class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-5"
-              >
-                Let's Connect
-              </h2>
             </div>
 
-            <p class="text-base sm:text-xl font-medium text-zinc-200 mb-2.5">
-              I look forward to working with you
-            </p>
-            <p
-              class="text-sm sm:text-base text-zinc-400 font-light max-w-lg mb-6"
+            <a
+              href="https://github.com/Nad1406"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-glass inline-flex items-center justify-center min-h-11 px-6 py-2.5 rounded-full text-sm font-medium shrink-0 self-start md:self-auto"
             >
-              Based in Da Nang, Vietnam &mdash; always excited to connect for
-              internships, student collaborations, or web and app projects.
+              Follow on GitHub &#8599;
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education & Honors -->
+      <section
+        id="education"
+        class="relative w-full py-24 sm:py-32 px-6 sm:px-10 lg:px-16"
+      >
+        <div class="relative z-10 w-full max-w-5xl mx-auto">
+          <h2
+            data-apple-rise
+            class="apple-rise font-display text-3xl sm:text-5xl font-bold tracking-[-0.025em] text-white mb-12 sm:mb-14"
+          >
+            Education &amp; Honors
+          </h2>
+
+          <div
+            data-apple-rise
+            class="apple-rise border-t border-white/[0.1] divide-y divide-white/[0.1]"
+          >
+            <article class="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
+              <div class="md:col-span-4">
+                <p class="text-sm font-medium text-[#FF9EC0] tabular-nums">
+                  Third Prize &middot; 2026&ndash;2027
+                </p>
+                <p class="text-xs text-zinc-500 mt-1">Certified Award &middot; Private / Archived</p>
+              </div>
+              <div class="md:col-span-8">
+                <h3 class="font-display text-xl sm:text-2xl font-semibold text-white mb-1.5">
+                  InTE - VNUK &mdash; Student Innovation &amp; Technology Thinking Competition
+                </h3>
+                <p class="text-sm text-zinc-400 mb-3">
+                  VNUK Innovation Challenge 2026&ndash;2027 Series
+                </p>
+                <p class="text-sm sm:text-[15px] text-zinc-300 font-light leading-relaxed max-w-[62ch]">
+                  Awarded Third Prize (certified) for building a LinkedIn-inspired
+                  student career and recruitment web platform connecting university
+                  students with businesses and local employers. Repository remains
+                  private and archived after the competition.
+                </p>
+              </div>
+            </article>
+
+            <article class="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
+              <div class="md:col-span-4">
+                <p class="text-sm font-medium text-teal-200/90 tabular-nums">
+                  Undergraduate &middot; Present
+                </p>
+                <p class="text-xs text-zinc-500 mt-1">Da Nang, Vietnam</p>
+              </div>
+              <div class="md:col-span-8">
+                <h3 class="font-display text-xl sm:text-2xl font-semibold text-white mb-1.5">
+                  VN-UK Institute for Research and Executive Education
+                </h3>
+                <p class="text-sm text-zinc-400 mb-3">
+                  The University of Danang &middot; Software Engineering &amp; Computer Science
+                </p>
+                <p class="text-sm sm:text-[15px] text-zinc-300 font-light leading-relaxed max-w-[62ch]">
+                  Coursework and projects in AI Engineering, Web &amp; App Design
+                  and Development, System Engineering Projects, and Databases.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section
+        id="contact"
+        class="relative w-full py-24 sm:py-36 px-6 sm:px-10 lg:px-16"
+      >
+        <div class="relative z-10 w-full max-w-4xl mx-auto">
+          <div
+            data-apple-rise
+            class="apple-rise crystal-surface rounded-2xl px-7 py-12 sm:p-14 text-center flex flex-col items-center"
+          >
+            <h2
+              class="font-display text-3xl sm:text-5xl font-bold tracking-[-0.025em] text-white mb-4"
+            >
+              Let's Connect
+            </h2>
+
+            <p class="text-base sm:text-lg text-zinc-300 font-light max-w-lg leading-relaxed mb-7">
+              Open to software engineering internships, AI &amp; web
+              collaborations, and technical projects.
             </p>
 
-            <p
-              class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-teal-200 bg-teal-400/10 border border-teal-300/20 mb-8"
+            <a
+              href="mailto:oneone2683@gmail.com"
+              class="font-display text-lg sm:text-2xl font-semibold text-white hover:text-[#FF85AD] underline decoration-[#FF6B9D]/45 underline-offset-8 transition-colors mb-9"
             >
               oneone2683@gmail.com
-            </p>
+            </a>
 
-            <div class="flex flex-wrap items-center justify-center gap-3.5">
+            <div class="flex flex-wrap items-center justify-center gap-3">
               <a
                 href="mailto:oneone2683@gmail.com?subject=Hi%20Anh%20Dung%20-%20Let%27s%20Connect!&body=Hi%20Anh%20Dung%2C%0A%0AI%20visited%20your%20portfolio%20and%20would%20love%20to%20connect."
-                class="btn-rose inline-flex items-center justify-center min-h-12 px-8 py-3.5 rounded-full text-sm sm:text-base font-semibold tracking-wide"
+                class="btn-rose inline-flex items-center justify-center min-h-12 px-7 py-3 rounded-full text-sm sm:text-base font-semibold"
               >
-                Send An Email
+                Send Email
               </a>
               <button
                 id="copy-email-btn"
                 type="button"
-                class="btn-glass inline-flex items-center justify-center min-h-12 px-7 py-3.5 rounded-full text-sm sm:text-base font-medium tracking-wide cursor-pointer"
+                class="btn-glass inline-flex items-center justify-center min-h-12 px-6 py-3 rounded-full text-sm sm:text-base font-medium cursor-pointer"
               >
                 <span id="copy-email-label">Copy Email</span>
               </button>
@@ -1034,7 +649,7 @@
                 href="https://www.facebook.com/anhdung140606/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-glass inline-flex items-center justify-center min-h-12 px-7 py-3.5 rounded-full text-sm sm:text-base font-medium tracking-wide"
+                class="btn-glass inline-flex items-center justify-center min-h-12 px-6 py-3 rounded-full text-sm sm:text-base font-medium"
               >
                 Facebook
               </a>
@@ -1047,31 +662,33 @@
           </div>
         </div>
       </section>
-      <!-- contact ./ -->
     </main>
 
-    <!-- footer -->
+    <!-- Footer -->
     <footer
-      class="relative z-10 w-full bg-[#0B0B0F]/65 backdrop-blur-xl text-zinc-400 py-14 px-6 flex flex-col justify-center items-center border-t border-white/10"
+      class="relative z-10 w-full bg-[#07080C]/75 backdrop-blur-xl text-zinc-400 py-12 px-6 border-t border-white/[0.08]"
     >
-      <div class="w-full max-w-3xl mx-auto flex flex-col items-center">
-        <ul
-          role="list"
-          class="flex flex-row items-center justify-center gap-4 sm:gap-6"
-        >
+      <div
+        class="w-full max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6"
+      >
+        <p class="text-xs sm:text-sm text-zinc-500">
+          &copy; 2026 <span class="text-zinc-300 font-medium">nad<span class="text-[#FF6B9D]">.</span></span> &middot; Nguyễn Anh Dũng
+        </p>
+
+        <ul role="list" class="flex items-center gap-3">
           <li>
             <a
               href="https://www.facebook.com/anhdung140606/"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-glass inline-flex items-center justify-center min-w-11 min-h-11 p-2.5 rounded-full opacity-80 hover:opacity-100"
+              class="btn-glass inline-flex items-center justify-center min-w-10 min-h-10 p-2.5 rounded-full opacity-80 hover:opacity-100"
             >
               <img
-                class="w-5 h-5"
+                class="w-4 h-4"
                 src="/imgs/facebook.svg"
                 alt="Facebook"
-                width="20"
-                height="20"
+                width="16"
+                height="16"
                 loading="lazy"
               />
             </a>
@@ -1081,14 +698,14 @@
               href="https://github.com/Nad1406"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-glass inline-flex items-center justify-center min-w-11 min-h-11 p-2.5 rounded-full opacity-80 hover:opacity-100"
+              class="btn-glass inline-flex items-center justify-center min-w-10 min-h-10 p-2.5 rounded-full opacity-80 hover:opacity-100"
             >
               <img
-                class="w-5 h-5"
+                class="w-4 h-4"
                 src="/imgs/github.svg"
                 alt="GitHub"
-                width="20"
-                height="20"
+                width="16"
+                height="16"
                 loading="lazy"
               />
             </a>
@@ -1098,44 +715,21 @@
               href="https://www.linkedin.com"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-glass inline-flex items-center justify-center min-w-11 min-h-11 p-2.5 rounded-full opacity-80 hover:opacity-100"
+              class="btn-glass inline-flex items-center justify-center min-w-10 min-h-10 p-2.5 rounded-full opacity-80 hover:opacity-100"
             >
               <img
-                class="w-5 h-5"
+                class="w-4 h-4"
                 src="/imgs/linkedin.svg"
                 alt="LinkedIn"
-                width="20"
-                height="20"
-                loading="lazy"
-              />
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://twitter.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-glass inline-flex items-center justify-center min-w-11 min-h-11 p-2.5 rounded-full opacity-80 hover:opacity-100"
-            >
-              <img
-                class="w-5 h-5"
-                src="/imgs/twitter.svg"
-                alt="Twitter"
-                width="20"
-                height="20"
+                width="16"
+                height="16"
                 loading="lazy"
               />
             </a>
           </li>
         </ul>
-
-        <hr class="w-36 sm:w-48 border-white/10 my-8" />
-        <p class="text-xs sm:text-sm text-zinc-500 tracking-widest text-center">
-          &copy; 2026 Nguyễn Anh Dũng (Nad1406) &bull; Da Nang, Vietnam
-        </p>
       </div>
     </footer>
-    <!-- footer ./ -->
 
     <script type="module" src="/src/scripts/application.js"></script>
   </body>
