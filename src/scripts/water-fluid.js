@@ -48,7 +48,7 @@ function tryInitWebGLFluid(canvas, isCoarse) {
   const PRESSURE_ITERS = isCoarse ? 10 : 14;
   const CURL_STRENGTH = 32.0;
   const VELOCITY_DISSIPATION = 0.986;
-  const DYE_DISSIPATION = 0.991;
+  const DYE_DISSIPATION = 0.984;
   const PRESSURE_DISSIPATION = 0.82;
 
   const baseVertexSrc = `#version 300 es
@@ -295,45 +295,44 @@ function tryInitWebGLFluid(canvas, isCoarse) {
       float spec = pow(max(dot(normal, lightDir), 0.0), 18.0);
       float rim = pow(clamp(length(vec2(dX, dY)) * 3.4, 0.0, 1.0), 1.4);
 
-      // Pool water caustics refracted by velocity field
+      // Deep pool water caustics refracted by velocity field (kept subtle to protect text contrast)
       vec2 waterUv = vec2(vUv.x * uAspect, vUv.y) * 2.35 + vel * 0.0045;
       float caust = causticLayer(waterUv, uTime * 0.42);
 
       // Focus caustics softly near pointer disturbance & active ink currents
       vec2 dp = vUv - uPointer;
       dp.x *= uAspect;
-      float nearPointer = exp(-dot(dp, dp) * 5.5) * uEnergy;
-      float causticMask = 0.022 + 0.065 * clamp(speed * 0.04 + nearPointer + density * 0.55, 0.0, 1.0);
+      float nearPointer = exp(-dot(dp, dp) * 6.0) * uEnergy;
 
-      // Cool crystal pool glass caustics tinted toward rose where ink flows
-      vec3 crystalColor = mix(vec3(0.68, 0.94, 1.0), vec3(1.0, 0.70, 0.84), clamp(density * 1.25, 0.0, 1.0));
-      float causticAlpha = clamp(caust * (0.085 + 0.18 * clamp(speed * 0.04 + nearPointer + density * 0.72, 0.0, 1.0)), 0.0, 0.30);
+      // Pure colorless crystal caustics tinted gently toward rose where ink flows (zero cyan/green cast)
+      vec3 crystalColor = mix(vec3(0.92, 0.93, 0.97), vec3(1.0, 0.50, 0.70), clamp(density * 1.2, 0.0, 1.0));
+      float causticAlpha = clamp(caust * (0.04 + 0.085 * clamp(speed * 0.03 + nearPointer + density * 0.55, 0.0, 1.0)), 0.0, 0.13);
       vec3 causticsRgb = crystalColor * causticAlpha;
 
-      // Rich rose-pink watercolor ink palette (#FF6B9D primary, #FF95BA soft blush, #E03177 deep rose)
-      float d = clamp(density, 0.0, 1.6);
-      vec3 softBlush = vec3(1.0, 0.64, 0.80);
+      // True translucent rose-pink watercolor ink (#FF6B9D / #E03177) — glows softly pink behind Liquid Glass
+      float d = clamp(density, 0.0, 1.45);
+      vec3 mutedRose = vec3(0.86, 0.28, 0.52);
       vec3 primaryRose = vec3(1.0, 0.42, 0.616);
-      vec3 deepFuchsia = vec3(0.88, 0.19, 0.48);
-      vec3 pigment = mix(softBlush, primaryRose, smoothstep(0.03, 0.38, d));
-      pigment = mix(pigment, deepFuchsia, smoothstep(0.55, 1.35, d));
+      vec3 deepVelvet = vec3(0.76, 0.16, 0.42);
+      vec3 pigment = mix(mutedRose, primaryRose, smoothstep(0.05, 0.45, d));
+      pigment = mix(pigment, deepVelvet, smoothstep(0.6, 1.35, d));
 
-      float inkAlpha = smoothstep(0.01, 0.88, d) * 0.78;
-      vec3 inkColor = mix(pigment, clamp(dyeC * 1.45, 0.0, 1.0), 0.28) * inkAlpha;
+      float inkAlpha = smoothstep(0.02, 0.88, d) * 0.52;
+      vec3 inkColor = mix(pigment, clamp(dyeC * 1.15, 0.0, 0.92), 0.24) * inkAlpha;
 
-      // Specular glass sheen along curling underwater ink crests
-      float glossAmt = (spec * 0.22 * smoothstep(0.02, 0.42, d + speed * 0.02) + rim * 0.22);
-      vec3 gloss = vec3(1.0, 0.92, 0.96) * glossAmt;
+      // Delicate colorless/blush specular crest along swirling ink ribbons
+      float glossAmt = (spec * 0.10 * smoothstep(0.04, 0.48, d + speed * 0.02) + rim * 0.08);
+      vec3 gloss = vec3(1.0, 0.86, 0.92) * glossAmt;
 
-      // Delicate translucent pool-water ripple sheen around active pointer wake
-      float rippleRing = smoothstep(0.015, 0.42, speed * 0.032) * 0.085;
-      vec3 rippleRgb = vec3(0.76, 0.95, 1.0) * rippleRing;
+      // Subtle neutral clear-water ripple around pointer wake
+      float rippleRing = smoothstep(0.025, 0.48, speed * 0.026) * 0.022;
+      vec3 rippleRgb = vec3(0.95, 0.92, 0.96) * rippleRing;
 
-      vec3 premulRgb = clamp(causticsRgb + inkColor + gloss + rippleRgb, 0.0, 0.94);
+      vec3 premulRgb = clamp(causticsRgb + inkColor + gloss + rippleRgb, 0.0, 0.72);
       float finalAlpha = clamp(
         max(max(premulRgb.r, max(premulRgb.g, premulRgb.b)), causticAlpha + inkAlpha + rippleRing),
         0.0,
-        0.9
+        0.65
       );
 
       // Premultiplied alpha output (RGB already weighted by respective alpha layers)
@@ -785,7 +784,7 @@ function tryInitWebGLFluid(canvas, isCoarse) {
       const force = event.pointerType === "touch" ? 2800 : 4200;
       const vx = Math.max(-560, Math.min(560, rawDx * force));
       const vy = Math.max(-560, Math.min(560, rawDy * force));
-      const intensity = Math.min(0.56, 0.24 + dist * 6.2);
+      const intensity = Math.min(0.36, 0.16 + dist * 4.2);
 
       for (let s = 1; s <= steps; s += 1) {
         const t = s / steps;

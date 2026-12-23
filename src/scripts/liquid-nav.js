@@ -1,8 +1,9 @@
 /**
- * iOS Liquid Glass Droplet Navbar Tracking
- * Appears smoothly whenever the pointer hovers over the top navigation bar
- * and glides across About, Skills, Projects, Education, Contact with spring physics,
- * velocity-based liquid stretch/squish, and optical glass meniscus refraction.
+ * Clean Liquid Glass Droplet Navbar Tracking
+ * - Sits behind the nav text (z-index: 2 vs ul z-index: 10) so it softly blurs ONLY
+ *   the background behind the droplet — zero text reflection or border doubling.
+ * - Glides smoothly across About, Focus, Projects, Honors, Contact with spring physics,
+ *   subtle velocity stretch/squish, and directional Apple Fresnel specular highlights.
  */
 export default function initLiquidNav() {
   const nav = document.querySelector("[data-liquid-nav]");
@@ -19,9 +20,11 @@ export default function initLiquidNav() {
 
   let itemMetrics = [];
   let trackRect = track.getBoundingClientRect();
+  let navRect = nav.getBoundingClientRect();
 
   const measure = () => {
     trackRect = track.getBoundingClientRect();
+    navRect = nav.getBoundingClientRect();
     itemMetrics = links.map((link) => {
       const r = link.getBoundingClientRect();
       return {
@@ -34,7 +37,6 @@ export default function initLiquidNav() {
     positionActivePill(false);
   };
 
-  // Spring physics state for the liquid glass droplet
   const spring = {
     x: 0,
     w: 72,
@@ -44,6 +46,8 @@ export default function initLiquidNav() {
     targetW: 72,
     glossPct: 50,
     targetGlossPct: 50,
+    rimAngle: 132,
+    targetRimAngle: 132,
     visible: false,
     pressed: false,
     initialized: false,
@@ -91,7 +95,6 @@ export default function initLiquidNav() {
     activePill.style.width = `${metric.width}px`;
     activePill.style.transform = `translate3d(${metric.left}px, 0, 0)`;
     if (!animate) {
-      // Force layout commit before re-enabling smooth CSS transitions
       void activePill.offsetWidth;
       activePill.style.transition = "";
     }
@@ -112,9 +115,8 @@ export default function initLiquidNav() {
       return;
     }
 
-    // Tuned iOS Liquid Glass spring (snappy yet organically viscous)
     const stiffness = 310;
-    const damping = 26;
+    const damping = 24;
 
     const ax = (spring.targetX - spring.x) * stiffness - spring.vx * damping;
     const aw = (spring.targetW - spring.w) * stiffness - spring.vw * damping;
@@ -124,27 +126,29 @@ export default function initLiquidNav() {
     spring.x += spring.vx * dt;
     spring.w = Math.max(44, spring.w + spring.vw * dt);
 
-    spring.glossPct += (spring.targetGlossPct - spring.glossPct) * Math.min(1, dt * 16);
+    spring.glossPct +=
+      (spring.targetGlossPct - spring.glossPct) * Math.min(1, dt * 16);
+    spring.rimAngle +=
+      (spring.targetRimAngle - spring.rimAngle) * Math.min(1, dt * 14);
 
-    // Liquid surface tension: stretch horizontally & compress vertically with glide speed
     const speed = Math.abs(spring.vx);
-    const stretchX = 1 + Math.min(0.18, speed * 0.00028);
-    const squishY = 1 - Math.min(0.11, speed * 0.00017);
-    const pressX = spring.pressed ? 1.07 : 1.0;
-    const pressY = spring.pressed ? 1.1 : 1.0;
-    const tiltDeg = Math.max(-2.6, Math.min(2.6, spring.vx * 0.0032));
+    const stretchX = 1 + Math.min(0.15, speed * 0.00024);
+    const squishY = 1 - Math.min(0.08, speed * 0.00013);
+    const pressX = spring.pressed ? 1.04 : 1.0;
+    const pressY = spring.pressed ? 1.06 : 1.0;
 
     droplet.style.width = `${spring.w.toFixed(2)}px`;
     droplet.style.setProperty("--gloss-x", `${spring.glossPct.toFixed(1)}%`);
+    droplet.style.setProperty("--rim-angle", `${spring.rimAngle.toFixed(1)}deg`);
     droplet.style.transform = `translate3d(${spring.x.toFixed(2)}px, 0, 0) scale(${(
       stretchX * pressX
-    ).toFixed(4)}, ${(squishY * pressY).toFixed(4)}) skewX(${tiltDeg.toFixed(2)}deg)`;
+    ).toFixed(4)}, ${(squishY * pressY).toFixed(4)})`;
 
     const settled =
-      Math.abs(spring.targetX - spring.x) < 0.2 &&
-      Math.abs(spring.targetW - spring.w) < 0.2 &&
-      Math.abs(spring.vx) < 0.6 &&
-      Math.abs(spring.vw) < 0.6;
+      Math.abs(spring.targetX - spring.x) < 0.16 &&
+      Math.abs(spring.targetW - spring.w) < 0.16 &&
+      Math.abs(spring.vx) < 0.45 &&
+      Math.abs(spring.vw) < 0.45;
 
     if (!settled) {
       rafId = window.requestAnimationFrame(stepSpring);
@@ -155,7 +159,7 @@ export default function initLiquidNav() {
       spring.vw = 0;
       droplet.style.width = `${spring.w.toFixed(2)}px`;
       droplet.style.transform = `translate3d(${spring.x.toFixed(2)}px, 0, 0) scale(${
-        spring.pressed ? "1.07, 1.1" : "1, 1"
+        spring.pressed ? "1.04, 1.06" : "1, 1"
       })`;
       rafId = null;
     }
@@ -168,22 +172,35 @@ export default function initLiquidNav() {
     }
   };
 
+  const clampTarget = (left, width) => {
+    const maxX = Math.max(0, trackRect.width - width);
+    return Math.max(0, Math.min(maxX, left));
+  };
+
   const trackPointerAt = (clientX, immediate = false) => {
     if (itemMetrics.length === 0) measure();
     const first = itemMetrics[0];
     const last = itemMetrics[itemMetrics.length - 1];
     if (!first || !last) return;
 
+    const barNorm = Math.max(
+      0,
+      Math.min(1, (clientX - navRect.left) / Math.max(1, navRect.width))
+    );
+    nav.style.setProperty("--bar-gloss-x", `${(barNorm * 100).toFixed(1)}%`);
+
     const rawLocalX = clientX - trackRect.left;
-    const clampedX = Math.max(first.left, Math.min(last.left + last.width, rawLocalX));
+    const clampedX = Math.max(
+      first.left,
+      Math.min(last.left + last.width, rawLocalX)
+    );
     const idx = findNearestIndex(clampedX);
     const metric = itemMetrics[idx];
 
-    // Blend magnetic snap to hovered nav item with fluid finger/cursor pull (iPhone hold-and-drag feel)
     const offsetFromCenter = clampedX - metric.center;
-    const fluidPull = Math.max(-12, Math.min(12, offsetFromCenter * 0.26));
-    const desiredW = metric.width + 6;
-    const desiredX = metric.left - 3 + fluidPull;
+    const fluidPull = Math.max(-8, Math.min(8, offsetFromCenter * 0.24));
+    const desiredW = metric.width;
+    const desiredX = clampTarget(metric.left + fluidPull, desiredW);
 
     spring.targetX = desiredX;
     spring.targetW = desiredW;
@@ -191,12 +208,14 @@ export default function initLiquidNav() {
       14,
       Math.min(86, ((clampedX - metric.left) / Math.max(1, metric.width)) * 100)
     );
+    spring.targetRimAngle = 116 + barNorm * 36;
 
     if (!spring.initialized || immediate) {
       spring.x = desiredX;
       spring.w = desiredW;
       spring.vx = 0;
       spring.vw = 0;
+      spring.rimAngle = spring.targetRimAngle;
       spring.initialized = true;
     }
 
@@ -218,7 +237,6 @@ export default function initLiquidNav() {
     setHoveredLinkClass(-1);
   };
 
-  // Trigger whenever cursor enters anywhere on the top navigation bar
   nav.addEventListener(
     "pointerenter",
     (event) => {
@@ -262,15 +280,15 @@ export default function initLiquidNav() {
     { passive: true }
   );
 
-  // Keyboard accessibility: glide the droplet smoothly on focus
   links.forEach((link, idx) => {
     link.addEventListener("focus", () => {
       measure();
       const metric = itemMetrics[idx];
       if (!metric) return;
-      spring.targetX = metric.left - 3;
-      spring.targetW = metric.width + 6;
+      spring.targetW = metric.width;
+      spring.targetX = clampTarget(metric.left, metric.width);
       spring.targetGlossPct = 50;
+      spring.targetRimAngle = 132;
       if (!spring.visible) {
         spring.x = spring.targetX;
         spring.w = spring.targetW;
@@ -290,7 +308,6 @@ export default function initLiquidNav() {
     }
   });
 
-  // Sync active indicator when scroll-spy updates aria-current
   const observer = new MutationObserver(() => {
     positionActivePill(true);
   });

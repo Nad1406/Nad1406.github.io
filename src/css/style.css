@@ -58,28 +58,28 @@ html {
   background:
     radial-gradient(
       ellipse 75% 48% at 50% -6%,
-      rgba(165, 232, 245, 0.065) 0%,
-      rgba(165, 232, 245, 0) 68%
+      rgba(255, 255, 255, 0.04) 0%,
+      rgba(255, 255, 255, 0) 68%
     ),
     radial-gradient(
       ellipse 60% 45% at 86% 18%,
-      rgba(255, 107, 157, 0.06) 0%,
+      rgba(255, 107, 157, 0.055) 0%,
       rgba(255, 107, 157, 0) 68%
     ),
-    linear-gradient(180deg, #090b12 0%, #08090e 52%, #07080c 100%);
+    linear-gradient(180deg, #090a10 0%, #08090e 52%, #07080c 100%);
 }
 
-/* Subtle top pool-glass surface sheen */
+/* Subtle pure colorless crystal-glass surface sheen */
 #site-backdrop::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.028) 0%,
-    transparent 36%,
-    rgba(255, 107, 157, 0.018) 72%,
-    rgba(190, 240, 250, 0.025) 100%
+    rgba(255, 255, 255, 0.025) 0%,
+    transparent 38%,
+    rgba(255, 107, 157, 0.018) 76%,
+    rgba(255, 255, 255, 0.015) 100%
   );
 }
 
@@ -99,33 +99,142 @@ html {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Floating Pill Navigation + iPhone Liquid Glass Droplet                     */
+/* Floating Top Navigation + Clean Clear Liquid Glass Droplet                 */
 /* -------------------------------------------------------------------------- */
-.glass-nav {
-  background: rgba(14, 16, 23, 0.64);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.13);
+.glass-island {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
   box-shadow:
-    0 14px 38px -10px rgba(0, 0, 0, 0.62),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0.75px rgba(255, 255, 255, 0.09),
+    0 10px 28px -10px rgba(0, 0, 0, 0.42);
   transition:
-    background-color 320ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 320ms ease,
-    box-shadow 320ms ease;
+    background 240ms ease,
+    box-shadow 240ms ease,
+    color 200ms ease;
 }
 
-.glass-nav.is-scrolled {
-  background: rgba(12, 13, 19, 0.78);
-  border-color: rgba(255, 255, 255, 0.16);
+/* Pure colorless Apple Fresnel specular border */
+.glass-island::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    138deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.12) 32%,
+    rgba(255, 255, 255, 0.08) 66%,
+    rgba(255, 255, 255, 0.4) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.glass-island:hover {
   box-shadow:
-    0 18px 46px -10px rgba(0, 0, 0, 0.72),
-    inset 0 1px 0 rgba(255, 255, 255, 0.19);
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0.75px rgba(255, 255, 255, 0.14),
+    0 12px 32px -10px rgba(0, 0, 0, 0.5);
+}
+
+.glass-nav {
+  --bar-gloss-x: 50%;
+  position: relative;
+  /* Pure clear translucent glass — blurs only what sits behind the bar */
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.03) 55%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  -webkit-backdrop-filter: blur(12px) saturate(155%);
+  backdrop-filter: blur(12px) saturate(155%);
+  box-shadow:
+    0 14px 36px -12px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.42),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.1);
+  transition:
+    background 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms ease;
+}
+
+/* Pure colorless Apple Fresnel specular border */
+.glass-nav::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(
+    136deg,
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(255, 255, 255, 0.12) 28%,
+    rgba(255, 255, 255, 0.08) 68%,
+    rgba(255, 255, 255, 0.44) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+/* Dynamic pure-white specular catchlight sliding along top rim */
+.glass-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0 14px auto 14px;
+  height: 1.5px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 4;
+  background: radial-gradient(
+    110px 14px at var(--bar-gloss-x) 50%,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.14) 44%,
+    transparent 100%
+  );
+  opacity: 0.72;
+}
+
+/* When scrolled over dense text, increase backdrop blur gently without turning dark black */
+.glass-nav.is-scrolled {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(16, 18, 26, 0.28) 100%
+  );
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    0 18px 42px -12px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.44),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.12);
 }
 
 .nav-link {
-  color: rgba(228, 228, 235, 0.78);
+  color: rgba(242, 243, 248, 0.84);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
   transition: color 180ms ease;
 }
 
@@ -135,103 +244,117 @@ html {
 }
 
 .nav-link[aria-current="location"] {
-  color: #ffd3e2;
+  color: #ffffff;
   font-weight: 600;
 }
 
 .glass-nav.has-droplet .nav-link[aria-current="location"]:not(.is-droplet-target) {
-  color: rgba(255, 211, 226, 0.72);
+  color: rgba(238, 240, 246, 0.72);
 }
 
-/* Quiet resting pill behind current scrolled section */
+/* Quiet colorless glass resting highlight on current section */
 .nav-active-pill {
   position: absolute;
-  top: 2px;
-  bottom: 2px;
+  top: 0;
+  bottom: 0;
   left: 0;
   border-radius: 9999px;
   pointer-events: none;
   z-index: 1;
   opacity: 0;
-  background: rgba(255, 107, 157, 0.15);
-  border: 1px solid rgba(255, 107, 157, 0.3);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0.75px rgba(255, 255, 255, 0.1);
   transition:
     transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
     width 420ms cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 220ms ease;
+    opacity 180ms ease;
 }
 
-/* iPhone-style Liquid Glass Water Droplet */
+.glass-nav.has-droplet .nav-active-pill {
+  opacity: 0 !important;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Clean Liquid Glass Water Droplet — sits BEHIND text, blurs backdrop only   */
+/* -------------------------------------------------------------------------- */
 .nav-liquid-droplet {
   --gloss-x: 50%;
+  --rim-angle: 132deg;
   position: absolute;
-  top: -1px;
-  bottom: -1px;
+  top: 0;
+  bottom: 0;
   left: 0;
   border-radius: 9999px;
   pointer-events: none;
   z-index: 2;
   opacity: 0;
   transform-origin: center center;
-  background:
-    radial-gradient(
-      90% 120% at var(--gloss-x) 14%,
-      rgba(255, 255, 255, 0.44) 0%,
-      rgba(255, 255, 255, 0.14) 36%,
-      rgba(255, 107, 157, 0.16) 72%,
-      rgba(255, 107, 157, 0.06) 100%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.24) 0%,
-      rgba(255, 255, 255, 0.05) 48%,
-      rgba(255, 107, 157, 0.18) 100%
-    );
-  backdrop-filter: blur(12px) saturate(215%) brightness(1.24) contrast(1.06);
-  -webkit-backdrop-filter: blur(12px) saturate(215%) brightness(1.24) contrast(1.06);
-  border: 1px solid rgba(255, 255, 255, 0.42);
+  will-change: transform, width, opacity;
+  /* Pure colorless translucent water droplet — zero text reflection, zero distortion */
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.06) 52%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  -webkit-backdrop-filter: blur(16px) saturate(175%) brightness(1.1);
+  backdrop-filter: blur(16px) saturate(175%) brightness(1.1);
   box-shadow:
-    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.82),
-    inset 0 -1.5px 2.5px rgba(255, 107, 157, 0.5),
-    inset 2.5px 0 4px rgba(175, 240, 255, 0.28),
-    inset -2.5px 0 4px rgba(255, 140, 185, 0.32),
-    0 8px 24px -6px rgba(0, 0, 0, 0.56),
-    0 0 18px -2px rgba(255, 107, 157, 0.26);
+    inset 0 1.25px 1px rgba(255, 255, 255, 0.85),
+    inset 0 -1px 1.25px rgba(255, 255, 255, 0.28),
+    0 6px 18px -6px rgba(0, 0, 0, 0.45);
   transition:
-    opacity 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 180ms cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 220ms ease;
 }
 
-/* Specular top meniscus arc inside the liquid droplet */
+/* Directional pure-white Apple Fresnel specular rim */
 .nav-liquid-droplet::before {
   content: "";
   position: absolute;
-  inset: 1px 10% auto 10%;
-  height: 44%;
-  border-radius: 9999px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.64) 0%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  opacity: 0.78;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
   pointer-events: none;
+  background: linear-gradient(
+    var(--rim-angle),
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0.26) 20%,
+    rgba(255, 255, 255, 0.06) 48%,
+    rgba(255, 255, 255, 0.28) 80%,
+    rgba(255, 255, 255, 0.78) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
 }
 
-/* Bottom rose-crystal internal caustic bounce inside the droplet */
+/* Crisp overhead specular reflection arc gliding with pointer */
 .nav-liquid-droplet::after {
   content: "";
   position: absolute;
-  inset: auto 14% 1px 14%;
-  height: 28%;
+  inset: 1px 14% auto 14%;
+  height: 30%;
   border-radius: 9999px;
+  pointer-events: none;
   background: radial-gradient(
-    ellipse at var(--gloss-x) 100%,
-    rgba(255, 133, 173, 0.55) 0%,
-    rgba(165, 232, 245, 0.22) 55%,
+    55% 135% at var(--gloss-x) 0%,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.12) 48%,
     transparent 100%
   );
-  pointer-events: none;
+  opacity: 0.85;
 }
 
 .nav-liquid-droplet.is-active {
@@ -240,14 +363,13 @@ html {
 
 .nav-liquid-droplet.is-pressed {
   box-shadow:
-    inset 0 2px 2px rgba(255, 255, 255, 0.88),
-    inset 0 -2px 3px rgba(255, 107, 157, 0.6),
-    0 10px 26px -6px rgba(0, 0, 0, 0.6),
-    0 0 24px -2px rgba(255, 107, 157, 0.38);
+    inset 0 1.5px 1.25px rgba(255, 255, 255, 0.92),
+    inset 0 -1.5px 1.5px rgba(255, 255, 255, 0.36),
+    0 8px 22px -6px rgba(0, 0, 0, 0.52);
 }
 
 /* -------------------------------------------------------------------------- */
-/* Crystal Pool-Glass Surfaces & Controls                                     */
+/* Translucent Frosted Liquid Glass Text Surfaces (Soft Blurred Pink Glow)    */
 /* -------------------------------------------------------------------------- */
 @property --spot-opacity {
   syntax: "<number>";
@@ -257,17 +379,48 @@ html {
 
 .crystal-surface {
   position: relative;
-  overflow: hidden;
+  /* Light airy crystal glass — softly blurs pink mouse fluid behind the text frame without turning black */
   background: linear-gradient(
-    150deg,
-    rgba(255, 255, 255, 0.055) 0%,
-    rgba(255, 255, 255, 0.022) 100%
+    155deg,
+    rgba(255, 255, 255, 0.068) 0%,
+    rgba(255, 255, 255, 0.028) 55%,
+    rgba(255, 255, 255, 0.042) 100%
   );
-  backdrop-filter: blur(18px) saturate(145%);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  backdrop-filter: blur(26px) saturate(165%);
+  box-shadow:
+    0 16px 40px -18px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.06);
 }
 
+/* Pure colorless Apple Fresnel specular border */
+.crystal-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    142deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.09) 28%,
+    rgba(255, 255, 255, 0.05) 70%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  transition: opacity 240ms ease;
+}
+
+/* Soft translucent hover sheen tracking pointer on card surface */
 .crystal-surface::before {
   content: "";
   position: absolute;
@@ -276,8 +429,8 @@ html {
   pointer-events: none;
   background: radial-gradient(
     320px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(255, 107, 157, 0.13),
-    rgba(180, 238, 250, 0.04) 46%,
+    rgba(255, 130, 175, 0.1),
+    rgba(255, 255, 255, 0.04) 44%,
     transparent 74%
   );
   opacity: var(--spot-opacity, 0);
@@ -289,11 +442,27 @@ html {
 }
 
 .crystal-interactive {
-  transition: border-color 240ms ease, background-color 240ms ease;
+  transition: box-shadow 260ms ease, background 260ms ease;
 }
 
 .crystal-interactive:hover {
-  border-color: rgba(255, 255, 255, 0.2);
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(255, 255, 255, 0.036) 55%,
+    rgba(255, 255, 255, 0.052) 100%
+  );
+  box-shadow:
+    0 20px 48px -18px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.09);
+}
+
+/* Crisp legibility protection for open display typography over live water fluid */
+.hero-stage h1,
+.hero-stage p,
+.apple-statement {
+  text-shadow: 0 2px 20px rgba(8, 9, 13, 0.58);
 }
 
 @media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
@@ -322,8 +491,8 @@ html {
 /* Secondary Crystal Glass Pill CTA */
 .btn-glass {
   background: rgba(255, 255, 255, 0.065);
-  backdrop-filter: blur(14px) saturate(150%);
   -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
   border: 1px solid rgba(255, 255, 255, 0.15);
   color: #f4f4f6;
   transition:
@@ -424,7 +593,7 @@ html {
 
   .apple-rise.is-revealed {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: none;
   }
 
   @supports ((animation-timeline: view()) and (animation-range: entry)) {

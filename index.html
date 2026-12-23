@@ -43,103 +43,120 @@
     />
   </head>
   <body
-    class="font-sans antialiased bg-[#08090D] text-zinc-100 selection:bg-[#FF6B9D]/30 selection:text-white"
+    class="font-sans antialiased bg-[#08090D] text-zinc-100 selection:bg-[#FF6B9D]/30 selection:text-white overflow-x-clip"
   >
     <!-- Crystal pool-water depth backdrop + live WebGL2 rose-pink ink diffusion canvas -->
     <div id="site-backdrop" aria-hidden="true"></div>
     <canvas id="water-fluid-canvas" aria-hidden="true"></canvas>
     <div id="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Floating Liquid Glass Pill Navigation -->
+    <!-- Floating Top Navigation Bar (Pinned Cleanly at Top with Apple Liquid Glass) -->
     <header
-      class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[min(96vw,38rem)]"
+      class="fixed top-4 sm:top-5 inset-x-0 z-50 px-3 sm:px-6 lg:px-16 pointer-events-none"
     >
-      <nav
-        aria-label="Primary"
-        data-liquid-nav
-        class="glass-nav rounded-full px-1.5 sm:px-3 py-1.5 flex items-center justify-between gap-1"
+      <div
+        class="w-full max-w-5xl mx-auto flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr] gap-2 sm:gap-4"
       >
+        <!-- Left brand island -->
         <a
           href="#home"
           aria-label="nad. — Home"
-          class="inline-flex items-center justify-center min-h-9 sm:min-h-10 px-2.5 sm:px-3 rounded-full font-display font-bold text-sm sm:text-[15px] tracking-[-0.03em] text-white hover:text-zinc-200 transition-colors shrink-0"
+          class="glass-island pointer-events-auto justify-self-start inline-flex items-center justify-center h-9 sm:h-11 px-3 sm:px-4 rounded-full font-display font-bold text-[13px] sm:text-[15px] leading-none tracking-[-0.03em] text-white hover:text-zinc-100 shrink-0"
         >
           nad<span class="text-[#FF6B9D]">.</span>
         </a>
 
-        <div
-          data-nav-track
-          class="relative flex items-center justify-end"
+        <!-- Center pure-clear Apple Liquid Glass segmented navigation pill -->
+        <nav
+          aria-label="Primary"
+          data-liquid-nav
+          class="glass-nav pointer-events-auto justify-self-center rounded-full p-0.5 sm:p-1 flex items-center min-w-0 max-w-full"
         >
-          <!-- Quiet active section indicator -->
-          <span
-            data-nav-active-pill
-            aria-hidden="true"
-            class="nav-active-pill"
-          ></span>
-
-          <!-- iOS Liquid Glass interactive water droplet -->
-          <span
-            data-nav-droplet
-            aria-hidden="true"
-            class="nav-liquid-droplet"
-          ></span>
-
-          <ul
-            role="list"
-            class="relative z-10 flex items-center justify-end gap-0 sm:gap-1"
+          <div
+            data-nav-track
+            class="relative flex items-center"
           >
-            <li>
-              <a
-                href="#about-me"
-                data-nav-link
-                class="nav-link inline-flex items-center justify-center min-h-9 sm:min-h-10 px-2 sm:px-3.5 rounded-full text-[11px] sm:text-[13px] font-medium whitespace-nowrap"
-              >
-                About
-              </a>
-            </li>
-            <li>
-              <a
-                href="#skills"
-                data-nav-link
-                class="nav-link inline-flex items-center justify-center min-h-9 sm:min-h-10 px-2 sm:px-3.5 rounded-full text-[11px] sm:text-[13px] font-medium whitespace-nowrap"
-              >
-                Focus
-              </a>
-            </li>
-            <li>
-              <a
-                href="#projects"
-                data-nav-link
-                class="nav-link inline-flex items-center justify-center min-h-9 sm:min-h-10 px-2 sm:px-3.5 rounded-full text-[11px] sm:text-[13px] font-medium whitespace-nowrap"
-              >
-                Projects
-              </a>
-            </li>
-            <li>
-              <a
-                href="#education"
-                data-nav-link
-                class="nav-link inline-flex items-center justify-center min-h-9 sm:min-h-10 px-2 sm:px-3.5 rounded-full text-[11px] sm:text-[13px] font-medium whitespace-nowrap"
-              >
-                Honors
-              </a>
-            </li>
-            <li>
-              <a
-                href="#contact"
-                data-nav-link
-                class="nav-link inline-flex items-center justify-center min-h-9 sm:min-h-10 px-2 sm:px-3.5 rounded-full text-[11px] sm:text-[13px] font-medium whitespace-nowrap"
-              >
-                Contact
-              </a>
-            </li>
-          </ul>
-        </div>
-      </nav>
+            <!-- Quiet resting glass indicator on active section -->
+            <span
+              data-nav-active-pill
+              aria-hidden="true"
+              class="nav-active-pill"
+            ></span>
+
+            <!-- Clean Liquid Glass water droplet behind nav text (blurs background only) -->
+            <span
+              data-nav-droplet
+              aria-hidden="true"
+              class="nav-liquid-droplet"
+            ></span>
+
+            <ul
+              role="list"
+              class="relative z-10 flex items-center gap-0 sm:gap-0.5"
+            >
+              <li>
+                <a
+                  href="#about-me"
+                  data-nav-link
+                  class="nav-link inline-flex items-center justify-center h-8 sm:h-9 px-2 sm:px-4 rounded-full text-[11px] sm:text-[13px] leading-none font-medium tracking-[-0.01em] whitespace-nowrap"
+                >
+                  About
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#skills"
+                  data-nav-link
+                  class="nav-link inline-flex items-center justify-center h-8 sm:h-9 px-2 sm:px-4 rounded-full text-[11px] sm:text-[13px] leading-none font-medium tracking-[-0.01em] whitespace-nowrap"
+                >
+                  Focus
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#projects"
+                  data-nav-link
+                  class="nav-link inline-flex items-center justify-center h-8 sm:h-9 px-2 sm:px-4 rounded-full text-[11px] sm:text-[13px] leading-none font-medium tracking-[-0.01em] whitespace-nowrap"
+                >
+                  Projects
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#education"
+                  data-nav-link
+                  class="nav-link inline-flex items-center justify-center h-8 sm:h-9 px-2 sm:px-4 rounded-full text-[11px] sm:text-[13px] leading-none font-medium tracking-[-0.01em] whitespace-nowrap"
+                >
+                  Honors
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#contact"
+                  data-nav-link
+                  class="nav-link inline-flex items-center justify-center h-8 sm:h-9 px-2 sm:px-4 rounded-full text-[11px] sm:text-[13px] leading-none font-medium tracking-[-0.01em] whitespace-nowrap"
+                >
+                  Contact
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+
+        <!-- Right companion island -->
+        <a
+          href="https://github.com/Nad1406"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="glass-island pointer-events-auto hidden md:inline-flex justify-self-end items-center justify-center gap-1.5 h-11 px-4 rounded-full text-[13px] leading-none font-medium text-zinc-200 hover:text-white shrink-0"
+        >
+          <span>GitHub</span>
+          <span aria-hidden="true" class="text-[#FF85AD] text-xs">&#8599;</span>
+        </a>
+      </div>
     </header>
 
-    <main class="relative overflow-x-clip">
+    <main class="relative z-10">
       <!-- Hero -->
       <section
         id="home"
@@ -242,13 +259,13 @@
               </div>
             </div>
 
-            <div class="lg:col-span-7 flex flex-col justify-between">
+            <div class="lg:col-span-7 crystal-surface rounded-2xl p-7 sm:p-9 flex flex-col justify-between">
               <p class="text-base sm:text-lg font-light text-zinc-300 leading-[1.72] max-w-[58ch]">
                 Currently pursuing Computer Science and Software Engineering, my
                 work sits between interface craft and backend structure &mdash;
-                from browser-based AI tools and study workspaces to a
-                competition-winning student recruitment platform built for the
-                VNUK Innovation Challenge.
+                from browser-based AI tools and study workspaces to UniWork
+                Safe, an award-winning student safety and part-time job platform
+                built for the VNUK Innovation Challenge.
               </p>
 
               <dl
@@ -407,10 +424,61 @@
               <h3 class="font-display text-lg sm:text-xl font-semibold text-zinc-100">
                 University Team Projects &mdash; VN-UK
               </h3>
-              <span class="text-xs text-zinc-400">Coursework Builds</span>
+              <span class="text-xs text-zinc-400">Competition &amp; Coursework</span>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- UniWork Safe (Featured Award-Winning 3-Member Team Project) -->
+              <article
+                data-apple-rise
+                class="apple-rise crystal-surface crystal-interactive rounded-2xl p-7 sm:p-8 md:col-span-2 flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-3 text-xs mb-5">
+                    <span class="text-[#FF9EC0] font-medium">
+                      VN-UK &middot; 3-Member Team &middot; Third Prize (InTE - VNUK)
+                    </span>
+                    <span class="text-zinc-500">Web Platform &middot; Design Thinking</span>
+                  </div>
+
+                  <h4 class="font-display text-2xl sm:text-[28px] font-bold tracking-[-0.02em] text-white mb-3">
+                    UniWork Safe
+                  </h4>
+
+                  <p class="text-sm sm:text-[15px] text-zinc-300 font-light leading-[1.68] max-w-[68ch] mb-6">
+                    Safe part-time job matching and academic risk-management web
+                    platform for university students. Built around three safety
+                    layers: listing risk verification, printable one-page A4
+                    shift agreements (no deposits, exam-period shift swaps), and
+                    study-work balance guards.
+                  </p>
+                </div>
+
+                <div class="pt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
+                  <span class="text-xs text-zinc-400">
+                    React &middot; TypeScript &middot; Tailwind CSS &middot; Vite &middot; IndexedDB
+                  </span>
+                  <div class="flex items-center gap-4 text-sm font-medium">
+                    <a
+                      href="https://uniwork-safe.vercel.app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-[#FF85AD] hover:text-[#FFB3CE] transition-colors"
+                    >
+                      Live &#8599;
+                    </a>
+                    <a
+                      href="https://github.com/Nyanta-dotcom/UniworkSafe"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-zinc-300 hover:text-white transition-colors"
+                    >
+                      GitHub &#8599;
+                    </a>
+                  </div>
+                </div>
+              </article>
+
               <!-- SignLingo AI -->
               <article
                 data-apple-rise
@@ -554,28 +622,47 @@
 
           <div
             data-apple-rise
-            class="apple-rise border-t border-white/[0.1] divide-y divide-white/[0.1]"
+            class="apple-rise crystal-surface rounded-2xl px-6 sm:px-9 divide-y divide-white/[0.09]"
           >
             <article class="py-8 sm:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
               <div class="md:col-span-4">
                 <p class="text-sm font-medium text-[#FF9EC0] tabular-nums">
                   Third Prize &middot; 2026&ndash;2027
                 </p>
-                <p class="text-xs text-zinc-500 mt-1">Certified Award &middot; Private / Archived</p>
+                <p class="text-xs text-zinc-500 mt-1">Certified Award &middot; 3-Member Team</p>
               </div>
               <div class="md:col-span-8">
                 <h3 class="font-display text-xl sm:text-2xl font-semibold text-white mb-1.5">
-                  InTE - VNUK &mdash; Student Innovation &amp; Technology Thinking Competition
+                  InTE - VNUK &mdash; UniWork Safe
                 </h3>
                 <p class="text-sm text-zinc-400 mb-3">
-                  VNUK Innovation Challenge 2026&ndash;2027 Series
+                  Student Innovation &amp; Technology Thinking Competition &middot; VNUK Innovation Challenge 2026&ndash;2027
                 </p>
                 <p class="text-sm sm:text-[15px] text-zinc-300 font-light leading-relaxed max-w-[62ch]">
-                  Awarded Third Prize (certified) for building a LinkedIn-inspired
-                  student career and recruitment web platform connecting university
-                  students with businesses and local employers. Repository remains
-                  private and archived after the competition.
+                  Awarded Third Prize (certified) with a 3-member team for
+                  UniWork Safe &mdash; a part-time employment and academic
+                  risk-management platform helping university students screen
+                  job listings, agree on transparent A4 shift terms, and protect
+                  study schedules.
                 </p>
+                <div class="mt-4 flex flex-wrap items-center gap-5 text-sm font-medium">
+                  <a
+                    href="https://uniwork-safe.vercel.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-[#FF85AD] hover:text-[#FFB3CE] transition-colors"
+                  >
+                    Live Demo &#8599;
+                  </a>
+                  <a
+                    href="https://github.com/Nyanta-dotcom/UniworkSafe"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-zinc-300 hover:text-white transition-colors"
+                  >
+                    GitHub Repository &#8599;
+                  </a>
+                </div>
               </div>
             </article>
 
